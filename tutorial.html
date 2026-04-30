@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial & Panduan | TOM'STT AI</title>
+    <meta name="description" content="Panduan lengkap penggunaan TOM'STT AI (tom-stt.com) — kini juga hadir sebagai TEMAN RAPAT (rapat.co).">
+
+    <!-- Favicon & Web App Manifest -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#000000">
+    <style>
+        /* --- CSS DASAR & RESET --- */
+        :root {
+            --primary: #000000;
+            --accent: #e74c3c;
+            --bg-light: #F4F6F9;
+            --text-main: #111111;
+            --text-muted: #666666;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #FFFFFF; color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* --- NAVIGASI --- */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(255,255,255,0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #EEE; backdrop-filter: blur(10px); }
+        .logo { display: flex; align-items: center; font-size: 24px; font-weight: 800; letter-spacing: -1px; line-height: 1; flex-shrink: 0; }
+        .logo img { height: 32px; width: auto; margin-right: 6px; display: block; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { font-weight: 600; font-size: 15px; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+        .btn-login { background: var(--primary); color: #FFF !important; padding: 8px 20px; border-radius: 8px; }
+        .btn-login:hover { background: #333; }
+
+        /* --- BRAND-HISTORY PILL --- */
+        .brand-pill { display: inline-flex; align-items: center; gap: 6px; background: #FFF; border: 1px solid #E5E5E5; padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--text-muted); margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); max-width: 100%; }
+        .brand-pill a { color: var(--accent); font-weight: 700; text-decoration: none; }
+        .brand-pill a:hover { text-decoration: underline; }
+        .brand-pill .sep { color: #BBB; }
+
+        /* --- HERO & VIDEO SECTION --- */
+        .hero { text-align: center; padding: 60px 5% 40px; background: var(--bg-light); border-bottom: 1px solid #E0E0E0; }
+        .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 15px; letter-spacing: -1px; }
+        .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px; }
+        
+        /* --- WADAH KHUSUS YOUTUBE SHORTS (PORTRAIT) --- */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 350px; /* Kunci batas maksimal lebar agar tidak raksasa di PC */
+            margin: 30px auto; /* margin auto akan membuat video selalu rata tengah */
+            aspect-ratio: 9 / 16; /* Memaksa bentuk Portrait/Berdiri */
+            border-radius: 16px; /* Lengkungan ujung disesuaikan dengan gaya HP */
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* Efek melayang sedikit lebih tebal */
+            background-color: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+		
+        /* --- STEP-BY-STEP SECTION --- */
+        .tutorial-content { padding: 80px 5%; max-width: 1100px; margin: 0 auto; }
+        .step-row { display: flex; align-items: center; gap: 50px; margin-bottom: 80px; }
+        .step-row:nth-child(even) { flex-direction: row-reverse; } /* Efek Zig-Zag */
+        
+        .step-text { flex: 1; }
+        .step-badge { display: inline-block; background: var(--primary); color: #FFF; font-weight: 800; font-size: 0.9rem; padding: 5px 15px; border-radius: 20px; margin-bottom: 15px; }
+        .step-text h3 { font-size: 1.8rem; margin-bottom: 15px; line-height: 1.3; }
+        .step-text p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 15px; }
+        .step-text ul { padding-left: 20px; color: var(--text-muted); }
+        .step-text li { margin-bottom: 8px; }
+
+        .step-image { flex: 1; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.08); border: 1px solid #EEE; }
+        .step-image img { width: 100%; height: auto; display: block; }
+
+        /* --- FAQ SECTION --- */
+        .faq { background: var(--primary); color: #FFF; padding: 80px 5%; text-align: center; }
+        .faq h2 { font-size: 2.2rem; margin-bottom: 40px; }
+        .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1000px; margin: 0 auto; text-align: left; }
+        .faq-item { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+        .faq-item h4 { font-size: 1.1rem; color: var(--accent); margin-bottom: 10px; }
+        .faq-item p { font-size: 0.95rem; color: #CCC; }
+
+        /* --- CTA FOOTER --- */
+        .cta-bottom { text-align: center; padding: 60px 5%; background: var(--bg-light); border-bottom: 1px solid #EEE; }
+        .btn-main { display: inline-block; background: var(--accent); color: #FFF; font-size: 1.1rem; font-weight: 700; padding: 15px 35px; border-radius: 10px; transition: 0.2s; box-shadow: 0 4px 10px rgba(231, 76, 60, 0.2); border: 1px solid transparent; }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(231, 76, 60, 0.4); }
+        .btn-price { display: inline-block; padding: 15px 35px; background: #FFFFFF; color: var(--primary); font-weight: 700; border-radius: 10px; border: 1px solid #CCC; transition: 0.2s; }
+        .btn-price:hover { background: #F8F9FA; border-color: #999; transform: translateY(-3px); }
+
+        footer { text-align: center; padding: 30px 5%; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+        footer .copyright-line { font-weight: 600; color: #444; margin-bottom: 4px; }
+        footer .copyright-line a { color: var(--accent); font-weight: 700; }
+        footer .copyright-line a:hover { text-decoration: underline; }
+
+		/* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; padding: 15px 5%; }
+            .logo { font-size: 22px; }
+            .logo img { height: 30px; }
+            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+            .nav-links a { font-size: 13px; }
+            .btn-login { font-size: 13px !important; padding: 6px 15px; }
+            .brand-pill { font-size: 12px; padding: 5px 12px; }
+            .step-row, .step-row:nth-child(even) { flex-direction: column; text-align: center; gap: 30px; }
+            .step-text ul { text-align: left; display: inline-block; padding-left: 20px; }
+            .hero h1 { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.55rem; }
+            .brand-pill { font-size: 11px; padding: 5px 10px; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+	<nav>
+        <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
+            <img src="mic_logo.png" alt="TEMAN RAPAT"><span style="color: inherit;">TEMAN RAPAT</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="btn-login">Home</a>
+            <a href="https://rapat.co" class="btn-login">Mulai Eksplorasi</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <span class="brand-pill">
+            <a href="https://rapat.co">rapat.co</a>
+            <span class="sep">·</span>
+            <span>formerly TOM'STT AI (tom-stt.com)</span>
+        </span>
+        <h1>Panduan Penggunaan TEMAN RAPAT</h1>
+        <p>Pelajari cara mengubah rekaman audio Anda menjadi dokumen Notulen, Laporan, Matriks RTL, Q&A, Ringkasan Eksekutif, Artikel Berita, Analisis SWOT ataupun Transkrip Verbatim hanya dalam 4 langkah mudah.</p>
+        
+		<div class="video-container">
+			<iframe 
+				src="https://www.youtube.com/embed/ZYjj_sqRslU"
+				title="Tutorial TOM STT AI" 
+				frameborder="0" 
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+				allowfullscreen>
+			</iframe>
+		</div>
+    </section>
+
+    <section class="tutorial-content">
+        
+        <div class="step-row">
+            <div class="step-text">
+                <div class="step-badge">Langkah 1</div>
+                <h3>Daftar / Masuk Akun</h3>
+                <p>Untuk menjaga kerahasiaan dokumen Anda, seluruh proses dienkripsi di dalam akun personal. Buka tab <b>🔒 Akun</b> pada aplikasi.</p>
+                <ul>
+                    <li>Masukkan Email dan Buat Password.</li>
+                    <li>Cek kotak masuk (Inbox/Spam) Email Anda untuk verifikasi.</li>
+                    <li>Login kembali setelah verifikasi berhasil.</li>
+                </ul>
+            </div>
+            <div class="step-image">
+                <img src="https://res.cloudinary.com/tomstt/image/upload/v1773162633/1_Login_m8vkps.png" alt="Screenshot Login">
+            </div>
+        </div>
+
+        <div class="step-row">
+            <div class="step-text">
+                <div class="step-badge">Langkah 2</div>
+                <h3>Upload Rekaman Audio</h3>
+                <p>Siapkan file rekaman rapat Anda (mendukung format mp3, m4a, wav, dll). Pastikan suara terdengar cukup jelas untuk hasil yang maksimal.</p>
+                <ul>
+                    <li>Buka tab <b>📂 Upload File</b>.</li>
+                    <li>Upload atau <i>drag & drop</i> file audio Anda.</li>
+                    <li>Klik <b>Mulai Transkrip</b> dan tunggu proses STT selesai.</li>
+                </ul>
+            </div>
+            <div class="step-image">
+                <img src="https://res.cloudinary.com/tomstt/image/upload/v1773162633/2_Upload_dmrvrt.png" alt="Screenshot Upload">
+            </div>
+        </div>
+
+		<div class="step-row">
+            <div class="step-text">
+                <div class="step-badge">Langkah 3</div>
+                <h3>Analisis AI & Chat Interaktif</h3>
+                <p>Setelah transkrip mentah selesai, AI kami siap menyusunnya menjadi dokumen resmi dan menjadi asisten pribadi Anda.</p>
+                <ul>
+                    <li>Di tab <b>🧠 Analisis AI</b>, klik tombol untuk membuat <b>Notulen, Laporan, Matriks RTL, Q&A, Ringkasan Eksekutif, Artikel Berita, Analisis SWOT & Transkrip Verbatim</b>.</li>
+                    <li>Gunakan fitur <b>💬 Tanya AI</b> di bagian bawah untuk menanyakan detail rapat secara langsung (Chatbot).</li>
+                </ul>
+            </div>
+            <div class="step-image">
+                <img src="https://res.cloudinary.com/tomstt/image/upload/v1773162633/3_Analisis_uayrgc.png" alt="Screenshot AI">
+            </div>
+        </div>
+
+        <div class="step-row">
+            <div class="step-text">
+                <div class="step-badge">Langkah 4</div>
+                <h3>Download Dokumen (Word)</h3>
+                <p>Dalam hitungan detik, Notulen atau Laporan Anda akan muncul di layar. Anda tidak perlu memblok teks secara manual.</p>
+                <ul>
+                    <li>Klik tombol <b>Download (.DOCX)</b>.</li>
+                    <li>File akan otomatis didownload dan siap diedit di Microsoft Word.</li>
+                    <li>Selesai! Anda baru saja menghemat berjam-jam waktu kerja Anda.</li>
+                </ul>
+            </div>
+            <div class="step-image">
+                <img src="https://res.cloudinary.com/tomstt/image/upload/v1773162634/4_Download_jo4hix.png" alt="Screenshot Download">
+            </div>
+        </div>
+
+    </section>
+
+<section class="faq" id="faq">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px;">Pertanyaan Sering Diajukan (FAQ)</h2>
+            <div class="faq-grid">
+                
+				<div class="faq-item">
+                    <h4>Apa keunggulan utama TOM'STT AI dibandingkan aplikasi lain?</h4>
+                    <p style="line-height: 1.8;">
+                       🛡️ <b>Privacy-First:</b> Tanpa bot AI yang harus masuk ke rapat anda. Anda pegang kendali penuh.<br>
+                       🚫 <b>Anti-Langganan:</b> <i>Pay-As-You-Go</i> murni. Tidak ada jebakan tagihan bulanan otomatis.<br>
+                       🧠 <b>8 Jenis Dokumen AI:</b> Notulen, Laporan, Ringkasan Eksekutif, Artikel Berita, Matriks RTL, Q&A, Analisis SWOT, & Verbatim.<br>
+                       💬 <b>Asisten Chat Interaktif:</b> Bisa "ngobrol" dan bertanya detail isi rapat ke AI secara langsung.<br>
+                       💾 <b>Ekspor Word Instan:</b> Hasil langsung berformat Microsoft Word (.docx) siap cetak.<br>
+                       ⚖️ <b><i>Smart Deduction</i>:</b> Sistem yang adil. Kuota/saldo hanya terpotong jika proses berhasil 100%.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Apa bedanya Paket All-In-One (AIO) dan Paket Reguler?</h4>
+                    <p><b>Paket AIO:</b> Menggunakan sistem Bank Waktu Universal. Saldo menit Anda bebas dipakai untuk Audio maupun Teks yang diupload manual tanpa memikirkan jumlah file. Kebijakan Penggunaan Wajar / <i>Fair Useage Policy</i> (FUP) AI-nya sangat besar dan di-reset setiap hari!<br><br>
+                       <b>Paket Reguler:</b> Menggunakan sistem Kuota. 1 Kuota berlaku untuk 1 Dokumen (Audio/Teks). FUP AI-nya berlaku per dokumen dan tidak diakumulasi ke file lain.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Apakah harga paket ini termasuk mahal untuk sebuah Transkriptor STT?</h4>
+                    <p>Justru sebaliknya, TOM'STT AI memberikan tarif paling murah di Indonesia dengan performa yang sangat efisien. Jika Anda menggunakan Paket Eksekutif, biaya riilnya hanya Rp 110/menit, dan di Paket Enterprise angkanya turun drastis menjadi hanya Rp 33 perak per menit. Sebagai perbandingan, menyewa jasa transkriptor manusia rata-rata memakan biaya Rp 3.000 hingga Rp 5.000 per menit. Dengan TOM'STT AI, Anda <b>menghemat anggaran hingga 98%.</b></p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Apakah saya bisa <i>stacking</i> paket yang berbeda?</h4>
+                    <p>Sangat bisa! Pembelian paket baru otomatis menjumlahkan kuota, bonus saldo, dan memperpanjang <b>masa aktif akun hingga maksimal 150 hari ke depan.</b></p>
+                </div>
+				
+				<div class="faq-item">
+                    <h4>Bagaimana jika saya melakukan Upgrade atau <i>Stack</i> Paket (AIO & Reguler)?</h4>
+                    <p>Sistem kami mendukung <i>Cross-Upgrade</i> dan <i>Stacking</i>! Jika Anda melakukan Upgrade ke Paket VIP/Enterprise, <b>seluruh sisa kuota paket bawah Anda otomatis ikut di-upgrade ke Server Prioritas Utama (STT)</b>.<br><br>
+                    <b>Menumpuk Reguler & AIO:</b> Anda bebas memiliki keduanya secara bersamaan! Sistem pintar kami akan selalu membaca dan menerapkan batas fasilitas (Batas Ukuran File & FUP) dari <i>tier</i> <b>tertinggi</b> yang sedang aktif. Membeli paket kecil tambahan tidak akan pernah menurunkan status <i>tier</i> VIP atau AIO Anda!</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Bagaimana perhitungan batas durasi dan karakter teks?</h4>
+                    <p>Durasi audio dihitung berdasarkan kata aktual (jeda hening tidak dihitung). Untuk upload teks (.txt) secara manual, kini <b>memotong Saldo Menit (bagi user AIO)</b> atau memotong <b>1 Kuota Dokumen (bagi user Reguler)</b>. Jika ukuran file melebihi batas maksimal paket Anda, barulah sistem akan memotong Saldo Utama.</p>
+                </div>
+				
+				<div class="faq-item">
+                    <h4>Bagaimana jika dokumen saya melebihi batas limit paket?</h4>
+                    <p>Jika Anda menggunakan paket <i>tier</i> tinggi (seperti VIP, Enterprise, atau AIO), batas kapasitas Anda sebenarnya sudah <b>sangat berlimpah</b> sehingga kemungkinan besar Anda nyaris tidak akan pernah menyentuh batas tersebut!<br><br>
+                    Namun, jika dokumen Anda sesekali melebihi batas limit paket Anda saat ini, Anda tidak perlu khawatir dan tidak wajib membeli paket baru. Cukup lakukan <b>Top-Up Saldo Utama</b> (mulai dari Rp 10.000) di menu Dompet. Saldo ini berfungsi otomatis sebagai pelindung untuk membayar kelebihan durasi audio (Rp 350/menit) atau teks (Rp 500/5.000 huruf).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Apa fungsi Saldo Utama?</h4>
+                    <p>Sebagai pelindung (buffer). Digunakan otomatis jika audio/teks melebihi batas paket (Rp 350/menit audio atau Rp 500/5.000 karakter teks ekstra).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Bagaimana sistem tarif fitur Tanya AI (Chatbot)?</h4>
+                    <p>Terbuka setelah dokumen diproses. Anda mendapat jatah <b>GRATIS yang menyesuaikan paket (2x hingga 50x per dokumen)</b>. Paket B2G/B2B mendapat 50x per dokumen. Jika jatah gratis habis, barulah dikenakan tarif <b>Rp 1.000/pertanyaan</b> yang dipotong dari Saldo Utama (khusus paket reguler & AIO — B2G/B2B mendapat hard stop elegan).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Apakah pembayaran otomatis instan?</h4>
+                    <p>Ya! Melalui <b>Payment Gateway</b>, akun Anda aktif otomatis setelah pembayaran sukses via QRIS, E-Wallet, atau VA tanpa perlu konfirmasi manual.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Bagaimana jika proses AI gagal?</h4>
+                    <p>Sistem kami menggunakan <i>Smart Deduction</i>: Kuota dan Saldo Anda <b>hanya dipotong jika proses berhasil 100%</b>.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Apakah aman untuk dokumen rahasia instansi?</h4>
+                    <p>Sangat aman. File audio dihapus otomatis setelah diproses. Anda memegang kendali penuh untuk menghapus riwayat dari Cloud kapan saja.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Apa itu Paket B2G/B2B Instansi?</h4>
+                    <p>Lisensi enterprise untuk instansi pemerintah & korporat. Staf bergabung di bawah satu tangki kuota bersama (550 Jam untuk Standard, 1.100 Jam untuk Ultimate). Dilengkapi dashboard analitik staf, dokumen SPJ resmi, dan Mode Keamanan Zero Retention untuk dokumen yang sangat sensitif.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>Bagaimana cara mendaftar Paket B2G/B2B?</h4>
+                    <p>Hubungi kami melalui tombol di halaman utama. Admin instansi akan mendapatkan akses Panel B2G/B2B untuk mengelola staf, memantau penggunaan tangki kuota, dan mengunduh dokumen SPJ/Sertifikat resmi kapan saja.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-bottom">
+        <h2 style="margin-bottom: 25px;">Siap Meninggalkan Cara Lama?</h2>
+        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <a href="https://rapat.co" class="btn-main">Mulai Eksplorasi Sekarang</a>
+        </div>
+    </section>
+
+    <footer>
+        <p class="copyright-line">&copy; 2026 <a href="https://rapat.co">TEMAN RAPAT</a> (rapat.co) &middot; TOM'STT AI (tom-stt.com)</p>
+        <p>Hak Cipta Dilindungi Undang-Undang.</p>
+    </footer>
+	
+<style>
+        /* 1. Kotak Hitam Overlay */
+        .image-modal {
+            display: none; /* Akan diubah menjadi 'flex' oleh JavaScript */
+            position: fixed;
+            z-index: 9999; 
+            left: 0;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0,0,0,0.92); /* Hitam pekat elegan */
+            cursor: zoom-out;
+            
+            /* KUNCI POSISI TENGAH ABSOLUT (FLEXBOX) */
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        /* 2. Gambar di Dalam Modal (Ukuran Penuh & Responsif) */
+        .modal-content {
+            max-width: 95vw;  /* Maksimal 95% lebar layar HP/Laptop */
+            max-height: 85vh; /* Maksimal 85% tinggi layar HP/Laptop */
+            object-fit: contain; /* Menjaga resolusi asli agar tidak gepeng */
+            
+            border: 2px solid #444; /* Bingkai tipis elegan */
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            
+            /* Animasi Zoom Masuk */
+            animation-name: zoom;
+            animation-duration: 0.3s;
+        }
+
+        @keyframes zoom {
+            from {transform:scale(0.8); opacity: 0;} 
+            to {transform:scale(1); opacity: 1;}
+        }
+
+        /* 3. Tombol Tutup (X) */
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: #f1f1f1;
+            font-size: 45px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 10000;
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+
+        /* 4. Teks Deskripsi di Bawah Gambar */
+        #modal-caption {
+            margin-top: 15px;
+            text-align: center;
+            color: #ccc;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Responsif HP: Maksimalkan ruang layar */
+        @media only screen and (max-width: 768px){
+            .modal-content { max-width: 98vw; max-height: 80vh; }
+            .close-modal { right: 15px; top: 10px; font-size: 40px; }
+            #modal-caption { font-size: 0.95rem; }
+        }
+    </style>
+
+    <div id="myModal" class="image-modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="imgModalTarget">
+        <div id="modal-caption"></div>
+    </div>
+
+    <script>
+        var modal = document.getElementById("myModal");
+        var modalImg = document.getElementById("imgModalTarget");
+        var captionText = document.getElementById("modal-caption");
+        var closeBtn = document.getElementsByClassName("close-modal")[0];
+        var images = document.querySelectorAll('.step-image img');
+
+        images.forEach(function(img) {
+            img.style.cursor = 'zoom-in';
+            
+            img.onclick = function() {
+                modal.style.display = "flex"; // KUNCI: Pakai 'flex' agar rata tengah
+                modalImg.src = this.src;       
+                captionText.innerHTML = this.alt; 
+                document.body.style.overflow = "hidden"; 
+            }
+        });
+
+        function closeModal() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto"; 
+        }
+
+        closeBtn.onclick = closeModal;
+
+        modal.onclick = function(e) {
+            if (e.target !== modalImg) { 
+                closeModal();
+            }
+        }
+
+        document.onkeydown = function(evt) {
+            evt = evt || window.event;
+            if (evt.keyCode == 27) { 
+                closeModal();
+            }
+        };
+    </script>
+
+</body>
+</html>
