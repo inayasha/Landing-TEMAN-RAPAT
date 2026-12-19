@@ -1,7 +1,7 @@
 {
-  "name": "TOM'STT AI",
-  "short_name": "TOM'STT AI",
-  "description": "Otomatisasi Notulen & Laporan Rapat — kini juga hadir sebagai TEMAN RAPAT (rapat.co)",
+  "name": "TEMAN RAPAT",
+  "short_name": "TEMAN RAPAT",
+  "description": "Ubah rekaman rapat menjadi notulen, laporan, risalah, dan dokumen lainnya dalam format Word.",
   "start_url": "/",
   "icons": [
     {
@@ -17,7 +17,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#000000",
+  "theme_color": "#14213a",
   "background_color": "#ffffff",
   "display": "standalone"
 }

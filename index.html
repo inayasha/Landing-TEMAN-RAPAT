@@ -1,377 +1,316 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEMAN RAPAT · TOM'STT AI | Otomatisasi Notulen & Laporan Rapat</title>
-    <meta name="description" content="TOM'STT AI (tom-stt.com) — kini juga hadir sebagai TEMAN RAPAT (rapat.co). Ubah rekaman rapat jadi notulen otomatis dalam menit.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMAN RAPAT | Notulen dan Laporan Rapat Otomatis</title>
+<meta name="description" content="Upload atau rekam rapat. TEMAN RAPAT menulis transkrip lalu menyusun notulen, laporan, risalah, dan dokumen lain dalam format Word.">
+<meta name="theme-color" content="#14213a">
+<link rel="canonical" href="https://info.rapat.co/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TEMAN RAPAT">
+<meta property="og:title" content="TEMAN RAPAT | Notulen dan Laporan Rapat Otomatis">
+<meta property="og:description" content="Upload atau rekam rapat. TEMAN RAPAT menulis transkrip lalu menyusun notulen, laporan, dan risalah dalam format Word.">
+<meta property="og:url" content="https://info.rapat.co/">
+<meta property="og:image" content="https://info.rapat.co/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213a;--soft:#4b5874;--rule:#dfe4ec;--bg:#f6f8fb;--blue:#1846a3;--blue-d:#12377f;--mark:#ffd08a;--orange:#b9560f;--navy-rule:#33425f;--navy-soft:#c3cbdb;--navy-2:#24324f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
+.w{max-width:1160px;margin:0 auto;padding:0 24px}
+.ic{width:28px;height:28px;color:var(--blue);flex:none}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:20}
 
-    <!-- Favicon & Web App Manifest -->
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#000000">
-    <style>
-        /* --- CSS DASAR & RESET --- */
-        :root {
-            --primary: #000000;
-            --accent: #e74c3c;
-            --bg-light: #F4F6F9;
-            --text-main: #111111;
-            --text-muted: #666666;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: #FFFFFF; color: var(--text-main); line-height: 1.6; }
-		html { scroll-behavior: smooth; }
-        section[id] { scroll-margin-top: 90px; }
-        a { text-decoration: none; color: inherit; }
-        
-        /* --- NAVIGASI --- */
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(255,255,255,0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #EEE; backdrop-filter: blur(10px); }
-        .logo { display: flex; align-items: center; font-size: 24px; font-weight: 800; letter-spacing: -1px; line-height: 1; flex-shrink: 0; }
-        .logo img { height: 32px; width: auto; margin-right: 6px; display: block; }
-        .logo span { color: var(--accent); }
-        .nav-links { display: flex; gap: 20px; align-items: center; }
-        .nav-links a { font-weight: 600; font-size: 15px; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--accent); }
-        .btn-login { background: var(--primary); color: #FFF !important; padding: 8px 20px; border-radius: 8px; }
-        .btn-login:hover { background: #333; }
+/* menu atas */
+.bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent}
+.bar.scrolled{border-bottom-color:var(--rule)}
+.bar .w{display:flex;align-items:center;height:68px;gap:28px}
+.logo{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.3px;display:flex;gap:10px;align-items:center}
+.logo img{width:26px;height:26px}
+.bar nav{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:500}
+.bar nav a{text-decoration:none;color:var(--soft)}
+.bar nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;background:var(--blue);color:#fff;white-space:nowrap}
+.btn:hover{background:var(--blue-d)}
+.btn.q{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.btn.q:hover{box-shadow:inset 0 0 0 1.5px var(--soft)}
 
-        /* --- BRAND-HISTORY PILL --- */
-        .brand-pill { display: inline-flex; align-items: center; gap: 6px; background: #FFF; border: 1px solid #E5E5E5; padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--text-muted); margin-bottom: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); max-width: 100%; }
-        .brand-pill a { color: var(--accent); font-weight: 700; text-decoration: none; }
-        .brand-pill a:hover { text-decoration: underline; }
-        .brand-pill .sep { color: #BBB; }
+/* pembuka */
+.hero{padding:56px 0 0}
+.hero h1{font-size:58px;line-height:1.05;font-weight:800;letter-spacing:-1.6px;max-width:16ch}
+.hero .lead{font-size:19px;color:var(--soft);max-width:54ch;margin:22px 0 30px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.was{font-size:14px;color:var(--soft);margin-top:16px}
+.demo{margin-top:56px;display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}
+.pane{padding:28px 30px}
+.pane+.pane{background:var(--bg);border-left:1px solid var(--rule)}
+.pane h2{font-size:14px;font-weight:700;color:var(--soft);margin-bottom:16px;letter-spacing:0}
+.turn{display:grid;grid-template-columns:64px 1fr;gap:12px;font-size:15px;padding:8px 0}
+.turn .t{color:var(--soft);font-variant-numeric:tabular-nums}
+mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,transparent 88%);color:inherit;padding:0 2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.out h3{font-size:18px;font-weight:800;margin-bottom:10px}
+.out ol{padding-left:20px;font-size:15px;display:grid;gap:8px}
+.out .fol{margin-top:18px;font-size:14px;color:var(--soft)}
+.out .fol b{color:var(--ink)}
+.demo-note{font-size:13px;color:var(--soft);margin-top:12px}
 
-        /* --- HERO SECTION --- */
-        .hero { text-align: center; padding: 80px 5% 60px; background: var(--bg-light); }
-        .hero h1 { font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; letter-spacing: -1px; }
-        .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 30px; }
-        .btn-main { display: inline-block; background: var(--accent); color: #FFF; font-size: 1.1rem; font-weight: 700; padding: 15px 35px; border-radius: 10px; transition: transform 0.2s, box-shadow 0.2s; }
-        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3); color: #FFF; }
+/* bagian umum */
+.sec{padding:96px 0}
+.sec h2.t{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.15;max-width:22ch}
+.sec p.lead{color:var(--soft);max-width:58ch;margin-top:14px}
 
-        /* --- FITUR (NILAI PLUS) --- */
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
-        .feature-card { text-align: center; padding: 40px 20px; background: #FFF; border: 1px solid #EEE; border-radius: 16px; transition: transform 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
-        .feature-card:hover { transform: translateY(-5px); border-color: var(--accent); }
-        .feature-icon { font-size: 40px; margin-bottom: 15px; }
-        .feature-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-        .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+/* cara kerja (berurutan) */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:48px}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
+.steps li::before{content:counter(s);display:block;font-size:34px;font-weight:800;color:var(--blue);line-height:1;margin-bottom:12px;letter-spacing:-1px}
+.steps h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.steps p{font-size:16px;color:var(--soft)}
 
-        /* --- TUTORIAL SECTION --- */
-        .tutorial { background: var(--primary); color: #FFF; padding: 80px 5%; }
-        .tutorial h2 { text-align: center; font-size: 2.2rem; margin-bottom: 50px; }
-        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
-        .step { position: relative; }
-        .step-num { font-size: 3rem; font-weight: 900; color: rgba(255,255,255,0.1); position: absolute; top: -30px; left: -10px; z-index: 1; }
-        .step-content { position: relative; z-index: 2; }
-        .step h4 { font-size: 1.2rem; margin-bottom: 10px; color: var(--accent); }
-        .step p { color: #CCC; font-size: 0.95rem; }
+/* fitur */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:52px}
+.item{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--rule)}
+.item h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.item p{color:var(--soft);font-size:16px}
+.kinds{background:var(--bg);border-radius:14px;padding:30px 32px;align-self:start}
+.kinds h3{font-size:19px;font-weight:700;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.kinds p{font-size:15px;color:var(--soft)}
+.cats{list-style:none;font-size:15px;color:var(--soft);margin:-12px 0 0;display:grid;grid-template-columns:1fr;gap:0}
+.cats li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.cats b{color:var(--ink);font-weight:600}
 
-        /* --- PRICING SECTION --- */
-        .pricing { padding: 80px 5%; background: var(--bg-light); }
-        .pricing h2 { text-align: center; font-size: 2.2rem; margin-bottom: 15px; }
-        .pricing-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 50px; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
-        .price-card { background: #FFF; padding: 40px 30px; border-radius: 16px; border: 1px solid #E0E0E0; position: relative; display: flex; flex-direction: column; }
-        .price-card.popular { border: 2px solid var(--primary); transform: scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #FFF; padding: 4px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
-        .price-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 15px; }
-        .price-strike { font-size: 1.1rem; color: #a0a0a0; text-decoration: line-through; margin-bottom: -5px; font-weight: 600; }
-		.price-tag { font-size: 2rem; font-weight: 800; margin-bottom: 20px; color: var(--accent); }
-        .price-features { list-style: none; margin-bottom: 30px; flex-grow: 1; }
-        .price-features li { margin-bottom: 12px; font-size: 0.95rem; color: var(--text-muted); display: flex; align-items: flex-start; }
-        .price-features li::before { content: "✓"; color: #2ecc71; font-weight: bold; margin-right: 10px; }
-        .btn-price { display: block; text-align: center; padding: 12px; background: var(--bg-light); color: var(--primary); font-weight: 700; border-radius: 8px; border: 1px solid #CCC; transition: 0.2s; }
-        .price-card.popular .btn-price { background: var(--primary); color: #FFF; border: none; }
-        .btn-price:hover { background: var(--accent); color: #FFF; border-color: var(--accent); }
+/* harga */
+.price{background:var(--ink);color:#fff}
+.price .lead{color:var(--navy-soft)!important}
+.seg{display:inline-flex;background:var(--navy-2);border-radius:999px;padding:4px;margin-top:36px}
+.seg button{font:inherit;font-weight:700;font-size:15px;color:var(--navy-soft);background:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.seg button[aria-selected="true"]{background:#fff;color:var(--ink)}
+.panel[hidden]{display:none}
+.panel .sub{color:var(--navy-soft);font-size:15px;margin-top:28px;max-width:70ch}
+.plans{display:grid;margin-top:28px;border-top:1px solid var(--navy-rule)}
+.plans.c5{grid-template-columns:repeat(5,1fr)}
+.plans.c3{grid-template-columns:repeat(3,1fr)}
+.plans.c2{grid-template-columns:repeat(2,1fr)}
+.plan{padding:26px 16px 4px 0;border-right:1px solid var(--navy-rule);margin-right:16px;display:flex;flex-direction:column}
+.plan:last-child{border-right:0;margin-right:0}
+.plan h3{font-size:16px;font-weight:700;color:var(--navy-soft);white-space:nowrap}
+.best{display:inline-block;font-size:12px;font-weight:700;color:var(--ink);background:var(--mark);border-radius:999px;padding:2px 10px;margin-left:4px;vertical-align:2px}
+.plan .rp{font-size:28px;font-weight:800;letter-spacing:-.6px;margin:6px 0 2px;white-space:nowrap}
+.plan .n{font-size:15px;color:#fff;margin-bottom:14px;font-weight:500}
+.plan ul{list-style:none;font-size:14px;line-height:1.45;color:var(--navy-soft);display:grid;gap:6px;margin-bottom:20px}
+.plan ul b{color:#fff;font-weight:600}
+.plan a{font-weight:700;font-size:15px;color:var(--mark);margin-top:auto;padding:4px 0 18px}
+.plan a:hover{color:#fff}
+.plans.c2 .plan .rp{font-size:32px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;border-top:1px solid var(--navy-rule);padding-top:28px}
+.rules h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.rules p{font-size:14px;color:var(--navy-soft)}
 
-        /* --- FOOTER --- */
-        footer { text-align: center; padding: 30px 5%; border-top: 1px solid #EEE; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
-        footer .copyright-line { font-weight: 600; color: #444; margin-bottom: 4px; }
-        footer .copyright-line a { color: var(--accent); font-weight: 700; }
-        footer .copyright-line a:hover { text-decoration: underline; }
+/* penutup */
+.end{padding:88px 0}
+.end .w{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.end h2{font-size:34px;font-weight:800;letter-spacing:-.8px;max-width:22ch;line-height:1.2}
+.foot{border-top:1px solid var(--rule);padding:28px 0;font-size:14px;color:var(--soft)}
+.foot .w{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--soft)}
 
-		/* --- RESPONSIVE MOBILE --- */
-        @media (max-width: 768px) {
-            nav { flex-direction: column; gap: 15px; padding: 15px 5%; }
-            .logo { font-size: 22px; }
-            .logo img { height: 30px; }
-            .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-            .nav-links a { font-size: 13px; }
-            .btn-login { font-size: 13px !important; padding: 6px 15px; }
-            .hero h1 { font-size: 2.2rem; }
-            .brand-pill { font-size: 12px; padding: 5px 12px; }
-            .price-card.popular { transform: scale(1); }
-			section[id] { scroll-margin-top: 100px; }
-        }
-        @media (max-width: 480px) {
-            .hero h1 { font-size: 1.7rem; }
-            .brand-pill { font-size: 11px; padding: 5px 10px; gap: 4px; }
-        }
-    </style>
+@media (max-width:980px){
+ .plans.c5{grid-template-columns:repeat(3,1fr)}
+ .plans.c5 .plan:nth-child(3){border-right:0;margin-right:0}
+}
+@media (max-width:860px){
+ body{font-size:16px}
+ .bar nav{display:none}.bar .btn{margin-left:auto;padding:9px 16px}
+ .hero{padding-top:28px}.hero h1{font-size:38px;letter-spacing:-1px}.hero .lead{font-size:17px}
+ .acts .btn{flex:1}
+ .demo{grid-template-columns:1fr;margin-top:36px}
+ .pane{padding:22px 18px}.pane+.pane{border-left:0;border-top:1px solid var(--rule)}
+ .turn{grid-template-columns:52px 1fr;gap:8px}
+ .sec{padding:64px 0}.sec h2.t{font-size:28px;letter-spacing:-.6px}
+ .steps{grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:32px}
+ .split{grid-template-columns:1fr;gap:36px;margin-top:32px}
+ .kinds{padding:22px 18px}
+ .cats{grid-template-columns:1fr}
+ .seg{display:flex}.seg button{flex:1;padding:10px 6px;font-size:14px}
+ .plans.c5,.plans.c3,.plans.c2{grid-template-columns:1fr}
+ .plan,.plans.c5 .plan:nth-child(3){border-right:0;margin-right:0;padding:20px 0 2px;border-bottom:1px solid var(--navy-rule);display:grid;grid-template-columns:1fr auto;column-gap:12px}
+ .plan:last-child{border-bottom:0}
+ .plan h3{grid-column:1}
+ .plan .rp,.plans.c2 .plan .rp{grid-column:2;grid-row:1/3;align-self:center;font-size:22px;margin:0}
+ .plan .n{grid-column:1;margin:0}
+ .plan ul{grid-column:1/3;margin:10px 0}
+ .plan a{grid-column:1/3}
+ .rules{grid-template-columns:1fr;gap:20px;margin-top:40px}
+ .end{padding:64px 0}.end h2{font-size:26px}.end .btn{width:100%}
+}
+@media (max-width:420px){.steps{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<a class="skip" href="#isi">Langsung ke isi</a>
 
-    <nav>
-        <a href="index.html" class="logo" style="text-decoration: none; color: inherit;">
-            <img src="mic_logo.png" alt="TEMAN RAPAT"><span style="color: inherit;">TEMAN RAPAT</span>
-        </a>
-		<div class="nav-links">
-            <a href="#tutorial">Cara Kerja</a>
-            <a href="#pricing">Harga</a>
-            <a href="tutorial.html">Panduan & FAQ</a>
-            <a href="https://rapat.co" class="btn-login">Mulai</a>
-        </div>
-    </nav>
+<header class="bar" id="bar"><div class="w">
+ <a class="logo" href="index.html"><img src="mic_logo.png" alt="" width="26" height="26">TEMAN RAPAT</a>
+ <nav aria-label="Menu utama"><a href="#cara">Cara kerja</a><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="tutorial.html">Panduan dan FAQ</a></nav>
+ <a class="btn" href="https://rapat.co">Buka aplikasi</a>
+</div></header>
 
-    <section class="hero">
-        <span class="brand-pill">
-            <a href="https://rapat.co">rapat.co</a>
-            <span class="sep">·</span>
-            <span>formerly TOM'STT AI (tom-stt.com)</span>
-        </span>
-        <h1>Otomatisasi Kebutuhan Dokumen Anda dalam Hitungan Menit</h1>
-        <p>Mengubah rekaman berjam-jam menjadi teks manual bisa menyita 1-2 hari kerja Anda. Tinggalkan cara lama, biarkan AI kami yang bekerja keras menyusun dokumen Notulen, Laporan, Matriks RTL, Q&A, Ringkasan Eksekutif, Artikel Berita, Analisis SWOT & Transkrip Verbatim siap cetak standar Kementerian/Lembaga dan Korporat.</p>
-        <a href="https://rapat.co" class="btn-main">Coba Sekarang</a>
-    </section>
+<main id="isi">
+<section class="hero"><div class="w">
+ <h1>Yang penting dari rapat, tanpa mengetik ulang.</h1>
+ <p class="lead">TEMAN RAPAT mendengarkan rekaman Anda, menulis transkripnya, lalu memilah keputusan dan tindak lanjut ke dalam notulen, laporan, risalah, atau dokumen lain yang siap di-Download dalam format Word.</p>
+ <div class="acts"><a class="btn" href="https://rapat.co">Mulai sekarang</a><a class="btn q" href="#harga">Lihat harga</a></div>
+ <p class="was">Dulu bernama TOM'STT AI (tom-stt.com).</p>
 
-    <section class="features">
-        <div class="feature-card">
-            <div class="feature-icon">🧠</div>
-            <h3>Multi-Format Dokumen</h3>
-            <p>Otomatis merangkum transkrip mentah menjadi <b>Notulen, Laporan, Matriks RTL, Q&A, Ringkasan Eksekutif, Artikel Berita, Analisis SWOT</b> hingga <b>Transkrip Verbatim</b> siap cetak.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">💬</div>
-            <h3>Interaksi Chat AI</h3>
-            <p>Malas membaca dokumen panjang? Gunakan fitur <b>Tanya AI</b> untuk bertanya langsung mengenai keputusan dan detail rapat dalam hitungan detik.</p>
-        </div>
-		<div class="feature-card">
-            <div class="feature-icon">🚫</div>
-            <h3>Sistem Fleksibel (Pay-As-You-Go)</h3>
-            <p>Pilih <b>Sistem Kuota Reguler</b> (Per Dokumen) atau <b>Sistem Saldo Menit AIO</b> (Bebas durasi & FUP harian). Tidak ada tagihan bulanan yang menjebak, beli sesuai kebutuhan!</p>
-        </div>
-    </section>
+ <div class="demo">
+  <div class="pane"><h2>Transkrip rekaman</h2>
+   <div class="turn"><span class="t">09.14</span><span><b>Pimpinan:</b> Jadi untuk sosialisasi, <mark>kita bagi dua gelombang, barat dulu baru timur</mark>.</span></div>
+   <div class="turn"><span class="t">09.16</span><span><b>Peserta 2:</b> Setuju. <mark>Anggaran konsumsi mengikuti jumlah peserta yang sudah konfirmasi</mark>, ya.</span></div>
+   <div class="turn"><span class="t">09.17</span><span><b>Pimpinan:</b> Betul. <mark>Bagian Umum kirim daftar peserta paling lambat Jumat</mark>.</span></div>
+   <div class="turn"><span class="t">09.21</span><span><b>Peserta 3:</b> Materi biar <mark>tim teknis yang finalkan minggu depan</mark>.</span></div>
+  </div>
+  <div class="pane out"><h2>Notulen</h2>
+   <h3>Hasil pembahasan</h3>
+   <ol><li>Sosialisasi dilaksanakan dalam dua gelombang, dimulai dari wilayah barat.</li><li>Anggaran konsumsi disesuaikan dengan jumlah peserta yang telah dikonfirmasi.</li></ol>
+   <p class="fol"><b>Tindak lanjut:</b> Bagian Umum mengirim daftar peserta paling lambat Jumat. Tim teknis memfinalkan materi minggu depan.</p>
+  </div>
+ </div>
+ <p class="demo-note">Contoh ilustrasi. Isi dokumen hanya diambil dari yang dibicarakan dalam rekaman.</p>
+</div></section>
 
-    <section class="tutorial" id="tutorial">
-        <h2>Bagaimana Cara Kerjanya?</h2>
-        <div class="steps">
-            <div class="step">
-                <div class="step-num">1</div>
-                <div class="step-content">
-                    <h4>Upload Audio atau Rekam Suara</h4>
-                    <p>Login ke dalam aplikasi. Anda dapat mengupload file rekaman pertemuan (mendukung berbagai format audio) atau merekam suara secara langsung dari perangkat Anda.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <div class="step-content">
-                    <h4>Transkripsi Presisi</h4>
-                    <p>Mesin <i>Speech-to-Text</i> (STT) kami akan mendengarkan dan mengetik ulang seluruh percakapan ke dalam bentuk teks transkrip dengan akurasi tinggi.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <div class="step-content">
-                    <h4>Analisis & Ekstrak Dokumen AI</h4>
-                    <p>Masuk ke tab Analisis AI. Pilih apakah Anda ingin menyusun Notulen, Laporan, Matriks RTL, Q&A, Ringkasan Eksekutif, Artikel Berita, Analisis SWOT & Transkrip Verbatim, TOM'STT AI akan otomatis membedah dan menstrukturisasi isi rekaman Anda.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">4</div>
-                <div class="step-content">
-                    <h4>Download Hasilnya</h4>
-                    <p>Dokumen telah selesai! Anda bisa langsung mendownloadnya dalam format Microsoft Word (.docx) yang sangat rapi dan siap untuk didistribusikan.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="sec" id="cara"><div class="w">
+ <h2 class="t">Dari rekaman ke dokumen Word dalam empat langkah.</h2>
+ <p class="lead">Tanpa bot yang ikut masuk ke rapat. Anda yang memilih rekaman mana yang diproses.</p>
+ <ol class="steps">
+  <li><h3>Masukkan rekaman</h3><p>Upload audio, rekam langsung, upload gambar, atau masukkan teks.</p></li>
+  <li><h3>Periksa transkrip</h3><p>Seluruh percakapan diketik ulang dan bisa Anda baca sebelum dipakai.</p></li>
+  <li><h3>Pilih dokumen</h3><p>Pilih jenis dokumen dan tingkat rinciannya di tab Analisis AI.</p></li>
+  <li><h3>Download Word</h3><p>Dokumen tersusun rapi dalam file .docx dan siap diedit.</p></li>
+ </ol>
+</div></section>
 
-	<section class="pricing" id="pricing">
-        <h2>Pilih Paket Anda</h2>
-        <p class="pricing-subtitle"><b>Sistem Beli Kuota (Pay-As-You-Go). Tanpa jebakan langganan bulanan!</b><br>Kuota Anda dapat diakumulasi maksimal hingga 150 Hari. Dilengkapi perlindungan Saldo Utama untuk batas toleransi durasi yang terlewat.</p>
-        
-<h3 style="text-align: center; margin-top: 20px; margin-bottom: 25px; font-size: 1.8rem; color: #e74c3c;">Paket All-In-One</h3>
-        <p style="text-align: center; color: var(--text-muted); margin-top: -15px; margin-bottom: 30px; font-size: 0.95rem;">Sistem "Bank Saldo Waktu". Kebijakan Penggunaan Wajar / <i>Fair Useage Policy</i> (FUP) Berlaku Per Dokumen: setiap file baru mendapat jatah penuh. Bebas Upload Manual Teks Transkrip & Audio Tanpa Batas!</p>
-        
-        <div class="price-grid" style="margin-bottom: 60px;">
-            <div class="price-card">
-                <div class="price-name">AIO 10 JAM</div>
-                <div class="price-tag">Rp 189.000</div>
-                <ul class="price-features">
-                    <li><span>⏱️&nbsp; <b>Saldo Universal:</b>&nbsp; 600 Menit <i>(Audio/Teks)</i></span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 20x Gratis <b>Per Dokumen</b></span></li>
-                    <li><span>💬&nbsp; <b>Chatbot Gratis:</b>&nbsp; 20x Tanya per Dokumen</span></li>
-                    <li><span>📅&nbsp; <b>Masa Aktif:</b>&nbsp; 30 Hari</span></li>
-                    <li><span>🎁&nbsp; <b>Bonus Saldo:</b>&nbsp; Rp 10.000</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price">Beli Paket AIO</a>
-            </div>
+<section class="sec" id="fitur" style="padding-top:0"><div class="w">
+ <h2 class="t">Satu rekaman, banyak jenis dokumen.</h2>
+ <p class="lead">Masukkan rekaman sekali, lalu buat dokumen yang Anda butuhkan.</p>
+ <div class="split">
+  <div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg><div><h3>Rekam atau upload audio</h3><p>Upload file audio, atau rekam di tab Rekam Suara dengan tiga mode: Rekam Audio Utuh, Transkripsi Real Time, dan Desktop Recorder untuk merekam rapat Zoom di Windows.</p></div></div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><div><h3>Upload gambar</h3><p>Foto catatan tangan, whiteboard, atau screenshot dokumen dijadikan teks, lalu dokumen. Tersedia sesuai paket. Biaya dari Saldo Utama atau Waktu Instansi.</p></div></div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><div><h3>Upload atau tempel teks</h3><p>Sudah punya transkrip? Upload file .txt atau tempel teksnya langsung di tab Analisis AI.</p></div></div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><div><h3>Tingkat rincian</h3><p>Pilih Ringkas, Sedang, Rinci, atau Sangat Rinci. Isi tetap hanya dari yang dibicarakan, tanpa tambahan karangan.</p></div></div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg><div><h3>Beberapa mesin AI</h3><p>Pilih mesin AI yang Anda inginkan. Bila satu mesin sedang sibuk, dokumen dialihkan otomatis ke mesin lain.</p></div></div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg><div><h3>Tanya AI</h3><p>Tanyakan keputusan, angka, atau siapa mengerjakan apa, langsung dari isi rapat.</p></div></div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><h3>Install di HP</h3><p>Install TEMAN RAPAT sebagai aplikasi di layar utama ponsel Anda, langsung dari browser.</p></div></div>
+  </div>
+  <div class="kinds">
+   <h3>10 dokumen standar</h3>
+   <div class="chips"><span>Notulen</span><span>Laporan</span><span>Ringkasan Eksekutif</span><span>Artikel Berita</span><span>Matriks RTL</span><span>Daftar Q&amp;A</span><span>Analisis SWOT</span><span>Transkrip Verbatim</span><span>Poin Penting</span><span>Ringkasan Catatan</span></div>
+   <h3>27 dokumen profesional</h3>
+   <div class="chips"><span>Risalah Mediasi</span><span>Anjuran Mediator</span><span>Risalah Bipartit</span><span>BA Pengambilan Keterangan</span><span>Laporan Hasil Pemeriksaan</span><span>PKS / MoU</span><span>KAK / TOR</span><span>Ringkasan Kebijakan</span><span>Naskah Sambutan</span></div>
+   <ul class="cats">
+    <li><b>Hubungan Industrial</b><span>6</span></li>
+    <li><b>Pengawasan Ketenagakerjaan</b><span>3</span></li>
+    <li><b>Hukum dan Perjanjian</b><span>2</span></li>
+    <li><b>Manajemen SDM</b><span>4</span></li>
+    <li><b>Kebijakan Publik</b><span>4</span></li>
+    <li><b>Operasional dan Anggaran</b><span>4</span></li>
+    <li><b>Public Relations</b><span>4</span></li>
+   </ul>
+  </div>
+ </div>
+</div></section>
 
-            <div class="price-card popular">
-                <div class="badge">Paling Fleksibel</div>
-                <div class="price-name">AIO 30 JAM</div>
-                <div class="price-tag">Rp 489.000</div>
-                <ul class="price-features">
-                    <li><span>⏱️&nbsp; <b>Saldo Universal:</b>&nbsp; 1.800 Menit <i>(Audio/Teks)</i></span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 30x Gratis <b>Per Dokumen</b></span></li>
-                    <li><span>💬&nbsp; <b>Chatbot Gratis:</b>&nbsp; 30x Tanya per Dokumen</span></li>
-                    <li><span>📅&nbsp; <b>Masa Aktif:</b>&nbsp; 60 Hari</span></li>
-                    <li><span>🎁&nbsp; <b>Bonus Saldo:</b>&nbsp; Rp 25.000</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price">Beli Paket AIO</a>
-            </div>
+<section class="sec price" id="harga"><div class="w">
+ <h2 class="t">Bayar per paket, tanpa langganan.</h2>
+ <p class="lead">Paket bisa ditumpuk. Tiket, bonus saldo, dan masa aktif terakumulasi, dengan masa aktif paling lama 150 hari.</p>
 
-            <div class="price-card">
-                <div class="price-name">AIO 100 JAM</div>
-                <div class="price-tag">Rp 1.299.000</div>
-                <ul class="price-features">
-                    <li><span>⏱️&nbsp; <b>Saldo Universal:</b>&nbsp; 6.000 Menit <i>(Termurah)</i></span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 40x Gratis <b>Per Dokumen</b></span></li>
-                    <li><span>💬&nbsp; <b>Chatbot Gratis:</b>&nbsp; 40x Tanya per Dokumen</span></li>
-                    <li><span>📅&nbsp; <b>Masa Aktif:</b>&nbsp; 90 Hari</span></li>
-                    <li><span>🎁&nbsp; <b>Bonus Saldo:</b>&nbsp; Rp 75.000</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price">Beli Paket AIO</a>
-            </div>
-        </div>
+ <div class="seg" role="tablist" aria-label="Jenis paket">
+  <button role="tab" id="t-reg" aria-controls="p-reg" aria-selected="true">Reguler</button>
+  <button role="tab" id="t-aio" aria-controls="p-aio" aria-selected="false" tabindex="-1">All-In-One</button>
+  <button role="tab" id="t-b2b" aria-controls="p-b2b" aria-selected="false" tabindex="-1">B2G/B2B</button>
+ </div>
 
-        <h3 style="text-align: center; margin-bottom: 25px; font-size: 1.8rem; color: #0369a1;">Paket Reguler (Kuota)</h3>
-        <p style="text-align: center; color: var(--text-muted); margin-top: -15px; margin-bottom: 30px; font-size: 0.95rem;">1 Kuota = 1 File Dokumen (Audio atau Teks). FUP Berlaku Per Dokumen.</p>
-        
-        <div class="price-grid">
-            <div class="price-card">
-                <div class="price-name">LITE</div>
-                <div class="price-tag">Rp 29.000</div>
-                <ul class="price-features">
-                    <li><span>📄&nbsp; <b>Kuota:</b>&nbsp; 3 Dokumen</span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 2x Gratis per Dokumen</span></li>
-                    <li><span>💬&nbsp; <b>Tanya AI Gratis:</b>&nbsp; 2x per Dokumen</span></li>
-                    <li><span>⏱️&nbsp; <b>Batas Audio:</b>&nbsp; Maks 45 Menit</span></li>
-                    <li><span>📝&nbsp; <b>Batas Teks:</b>&nbsp; Maks 45.000 Huruf</span></li>
-                    <li><span>📅&nbsp; <b>Masa Aktif:</b>&nbsp; 14 Hari</span></li>
-                    <li><span>🎁&nbsp; <b>Bonus Saldo:</b>&nbsp; Rp 2.500</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price">Beli Paket</a>
-            </div>
+ <div class="panel" id="p-reg" role="tabpanel" aria-labelledby="t-reg">
+  <p class="sub">1 tiket untuk 1 file audio atau teks. Jatah Buat Dokumen gratis berlaku per dokumen.</p>
+  <div class="plans c5">
+   <div class="plan"><h3>LITE</h3><div class="rp">Rp 29.000</div><div class="n">3 tiket</div><ul><li>Audio maks. 45 menit per file</li><li>Teks maks. 45.000 karakter</li><li>Buat Dokumen gratis <b>2x</b> per dokumen</li><li>Tanya AI gratis 2x per dokumen</li><li>Arsip sekali pakai</li><li>Aktif 14 hari</li><li>Bonus saldo Rp 2.500</li></ul><a href="https://rapat.co">Beli LITE</a></div>
+   <div class="plan"><h3>STARTER</h3><div class="rp">Rp 89.000</div><div class="n">10 tiket</div><ul><li>Audio maks. 60 menit per file</li><li>Teks maks. 60.000 karakter</li><li>Buat Dokumen gratis <b>4x</b> per dokumen</li><li>Tanya AI gratis 4x per dokumen</li><li>Arsip sekali pakai</li><li>Aktif 30 hari</li><li>Bonus saldo Rp 5.000</li></ul><a href="https://rapat.co">Beli STARTER</a></div>
+   <div class="plan"><h3>EKSEKUTIF <span class="best">Terlaris</span></h3><div class="rp">Rp 299.000</div><div class="n">30 tiket</div><ul><li>Audio maks. 90 menit per file</li><li>Teks maks. 90.000 karakter</li><li>Buat Dokumen gratis <b>8x</b> per dokumen</li><li>Tanya AI gratis 8x per dokumen</li><li>Arsip riwayat Cloud</li><li>Aktif 45 hari</li><li>Bonus saldo Rp 15.000</li></ul><a href="https://rapat.co">Beli EKSEKUTIF</a></div>
+   <div class="plan"><h3>VIP</h3><div class="rp">Rp 599.000</div><div class="n">65 tiket</div><ul><li>Audio maks. 150 menit per file</li><li>Teks maks. 150.000 karakter</li><li>Buat Dokumen gratis <b>12x</b> per dokumen</li><li>Tanya AI gratis 12x per dokumen</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 60 hari</li><li>Bonus saldo Rp 30.000</li></ul><a href="https://rapat.co">Beli VIP</a></div>
+   <div class="plan"><h3>ENTERPRISE</h3><div class="rp">Rp 1.199.000</div><div class="n">150 tiket</div><ul><li>Audio maks. 240 menit per file</li><li>Teks maks. 240.000 karakter</li><li>Buat Dokumen gratis <b>20x</b> per dokumen</li><li>Tanya AI gratis 20x per dokumen</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 90 hari</li><li>Bonus saldo Rp 75.000</li><li>Setara &plusmn; Rp 33 per menit audio</li></ul><a href="https://rapat.co">Beli ENTERPRISE</a></div>
+  </div>
+ </div>
 
-            <div class="price-card">
-                <div class="price-name">STARTER</div>
-                <div class="price-tag">Rp 89.000</div>
-                <ul class="price-features">
-                    <li><span>📄&nbsp; <b>Kuota:</b>&nbsp; 10 Dokumen</span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 4x Gratis per Dokumen</span></li>
-                    <li><span>💬&nbsp; <b>Tanya AI Gratis:</b>&nbsp; 4x per Dokumen</span></li>
-                    <li><span>⏱️&nbsp; <b>Batas Audio:</b>&nbsp; Maks 60 Menit</span></li>
-                    <li><span>📝&nbsp; <b>Batas Teks:</b>&nbsp; Maks 60.000 Huruf</span></li>
-                    <li><span>📅&nbsp; <b>Masa Aktif:</b>&nbsp; 30 Hari</span></li>
-                    <li><span>🎁&nbsp; <b>Bonus Saldo:</b>&nbsp; Rp 5.000</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price">Beli Paket</a>
-            </div>
+ <div class="panel" id="p-aio" role="tabpanel" aria-labelledby="t-aio" hidden>
+  <p class="sub">Waktu AIO dipakai untuk audio maupun teks, tanpa menghitung jumlah file. Durasi audio bebas selama Waktu AIO mencukupi (maks. 10 jam per file). Jatah Buat Dokumen gratis berlaku per dokumen: setiap file baru mendapat jatah penuh.</p>
+  <div class="plans c3">
+   <div class="plan"><h3>AIO 10 JAM</h3><div class="rp">Rp 189.000</div><div class="n">Waktu AIO 600 menit</div><ul><li>Buat Dokumen gratis <b>20x</b> per dokumen</li><li>Tanya AI gratis 20x per dokumen</li><li>Arsip riwayat Cloud</li><li>Aktif 30 hari</li><li>Bonus saldo Rp 10.000</li></ul><a href="https://rapat.co">Beli AIO 10 JAM</a></div>
+   <div class="plan"><h3>AIO 30 JAM</h3><div class="rp">Rp 489.000</div><div class="n">Waktu AIO 1.800 menit</div><ul><li>Buat Dokumen gratis <b>30x</b> per dokumen</li><li>Tanya AI gratis 30x per dokumen</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 60 hari</li><li>Bonus saldo Rp 25.000</li></ul><a href="https://rapat.co">Beli AIO 30 JAM</a></div>
+   <div class="plan"><h3>AIO 100 JAM</h3><div class="rp">Rp 1.299.000</div><div class="n">Waktu AIO 6.000 menit</div><ul><li>Buat Dokumen gratis <b>40x</b> per dokumen</li><li>Tanya AI gratis 40x per dokumen</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 90 hari</li><li>Bonus saldo Rp 75.000</li></ul><a href="https://rapat.co">Beli AIO 100 JAM</a></div>
+  </div>
+ </div>
 
-            <div class="price-card popular">
-                <div class="badge">Terlaris</div>
-                <div class="price-name">EKSEKUTIF</div>
-                <div class="price-tag">Rp 299.000</div>
-                <ul class="price-features">
-                    <li><span>📄&nbsp; <b>Kuota:</b>&nbsp; 30 Dokumen</span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 8x Gratis per Dokumen</span></li>
-                    <li><span>💬&nbsp; <b>Tanya AI Gratis:</b>&nbsp; 8x per Dokumen</span></li>
-                    <li><span>⏱️&nbsp; <b>Batas Audio:</b>&nbsp; Maks 90 Menit</span></li>
-                    <li><span>📝&nbsp; <b>Batas Teks:</b>&nbsp; Maks 90.000 Huruf</span></li>
-                    <li><span>🗂️&nbsp; <b>Arsip:</b>&nbsp; Akses Riwayat Cloud</span></li>
-					<li><span>⚡&nbsp; <b>Server:</b>&nbsp; Prioritas Utama</span></li>
-                    <li><span>📅&nbsp; <b>Masa Aktif:</b>&nbsp; 45 Hari</span></li>
-                    <li><span>🎁&nbsp; <b>Bonus Saldo:</b>&nbsp; Rp 15.000</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price">Beli Paket</a>
-            </div>
+ <div class="panel" id="p-b2b" role="tabpanel" aria-labelledby="t-b2b" hidden>
+  <p class="sub">Lisensi untuk instansi pemerintah dan perusahaan. Seluruh staf memakai satu Waktu Instansi bersama yang dipantau dari Panel Admin instansi.</p>
+  <div class="plans c2">
+   <div class="plan"><h3>B2G/B2B Standard</h3><div class="rp">Rp 5.900.000</div><div class="n">Waktu Instansi 550 jam (33.000 menit)</div><ul><li>Maks. <b>15 akun</b> staf</li><li>Buat Dokumen <b>35x</b> per dokumen</li><li>Tanya AI 50x per dokumen</li><li>Co-branding nama instansi di aplikasi</li><li>AI Custom Template untuk format instansi</li><li>Arsip riwayat Cloud, atau mode Zero Data Retention</li><li>Invoice dan Sertifikat Lisensi untuk SPJ</li><li>Aktif 270 hari (akumulasi maks. 365 hari)</li></ul><a href="https://rapat.co">Hubungi Kami</a></div>
+   <div class="plan"><h3>B2G/B2B Ultimate</h3><div class="rp">Rp 9.900.000</div><div class="n">Waktu Instansi 1.100 jam (66.000 menit)</div><ul><li>Maks. <b>30 akun</b> staf</li><li>Buat Dokumen <b>35x</b> per dokumen</li><li>Tanya AI 50x per dokumen</li><li>Co-branding nama instansi di aplikasi</li><li>AI Custom Template untuk format instansi</li><li>Arsip riwayat Cloud, atau mode Zero Data Retention</li><li>Invoice dan Sertifikat Lisensi untuk SPJ</li><li>Aktif 270 hari (akumulasi maks. 365 hari)</li></ul><a href="https://rapat.co">Hubungi Kami</a></div>
+  </div>
+ </div>
 
-            <div class="price-card">
-                <div class="price-name">VIP</div>
-                <div class="price-tag">Rp 599.000</div>
-                <ul class="price-features">
-                    <li><span>📄&nbsp; <b>Kuota:</b>&nbsp; 65 Dokumen</span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 12x Gratis per Dokumen</span></li>
-                    <li><span>💬&nbsp; <b>Tanya AI Gratis:</b>&nbsp; 12x per Dokumen</span></li>
-                    <li><span>⏱️&nbsp; <b>Batas Audio:</b>&nbsp; Maks 150 Menit</span></li>
-                    <li><span>📝&nbsp; <b>Batas Teks:</b>&nbsp; Maks 150.000 Huruf</span></li>
-					<li><span>🗂️&nbsp; <b>Arsip:</b>&nbsp; Akses Riwayat Cloud</span></li>
-                    <li><span>⚡&nbsp; <b>Server:</b>&nbsp; Prioritas Utama</span></li>
-                    <li><span>📅&nbsp; <b>Masa Aktif:</b>&nbsp; 60 Hari</span></li>
-                    <li><span>🎁&nbsp; <b>Bonus Saldo:</b>&nbsp; Rp 30.000</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price">Beli Paket</a>
-            </div>
-        </div>
+ <div class="rules">
+  <div><h3>Saldo Utama</h3><p>Dipakai setelah jatah gratis habis: Rp 1.000 per Buat Dokumen dan Rp 1.000 per pertanyaan Tanya AI, serta untuk Upload Gambar. File yang melebihi batas paket tidak diproses.</p></div>
+  <div><h3>Top-Up dan Ekstensi Waktu</h3><p>Isi Saldo Utama Rp 10.000 sampai Rp 40.000 (ditambah biaya layanan Rp 3.000), atau perpanjang masa aktif 30 hari dengan Ekstensi Waktu.</p></div>
+  <div><h3>Pembayaran</h3><p>Lewat QRIS, e-wallet, atau virtual account. Paket aktif otomatis setelah pembayaran berhasil.</p></div>
+ </div>
+</div></section>
 
-        <div class="price-card" style="margin: 30px auto; max-width: 800px; background: #fff9e6; border: 2px solid #ffc107; text-align: center;">
-            <div class="price-name" style="color: #b78103;">ENTERPRISE</div>
-            <div class="price-tag">Rp 1.199.000</div>
-            <p style="margin-bottom: 20px; color: #666;"><i>Harga termurah di Indonesia! Hanya ± Rp 33 perak / menit audio.</i></p>
-            
-            <ul class="price-features" style="list-style: none; text-align: left; max-width: 450px; margin: 20px auto 30px auto; padding-left: 20px;">
-                <li style="margin-bottom: 8px;"><span>&nbsp; <b>Kuota:</b>&nbsp; 150 Dokumen (Audio / Teks)</span></li>
-                <li style="margin-bottom: 8px;"><span>&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 20x Gratis / Dokumen</span></li>
-                <li style="margin-bottom: 8px;"><span>&nbsp; <b>Tanya AI Gratis:</b>&nbsp; 20x / Dokumen</span></li>
-                <li style="margin-bottom: 8px;"><span>&nbsp; <b>Batas Audio:</b>&nbsp; Maks 4 Jam / File</span></li>
-                <li style="margin-bottom: 8px;"><span>&nbsp; <b>Batas Teks:</b>&nbsp; Maks 240.000 Huruf</span></li>
-				<li style="margin-bottom: 8px;"><span>&nbsp; <b>Arsip:</b>&nbsp; Akses Riwayat Cloud</span></li>
-				<li style="margin-bottom: 8px;"><span>&nbsp; <b>Server:</b>&nbsp; Prioritas Utama</span></li>
-                <li style="margin-bottom: 8px;"><span>&nbsp; <b>Masa Aktif:</b>&nbsp; 90 Hari</span></li>
-                <li style="margin-bottom: 8px;"><span>&nbsp; <b>Bonus Saldo:</b>&nbsp; Rp 75.000</span></li>
-            </ul>
-            
-            <a href="https://rapat.co" class="btn-price" style="background: #ffc107; color: #111; width: 100%; max-width: 300px; margin: 0 auto;">Beli Paket Enterprise</a>
-        </div>
+<section class="end"><div class="w">
+ <h2>Rapat berikutnya, biarkan notulennya ditulis untuk Anda.</h2>
+ <a class="btn" href="https://rapat.co">Buka aplikasi</a>
+</div></section>
+</main>
 
-        <h3 style="text-align: center; margin-top: 60px; margin-bottom: 25px; font-size: 1.8rem; color: #0056b3;">Paket B2G/B2B Instansi</h3>
-        <p style="text-align: center; color: var(--text-muted); margin-top: -15px; margin-bottom: 30px; font-size: 0.95rem;">Solusi enterprise untuk instansi pemerintah & korporat. Lisensi bersama dengan manajemen staf & pantauan kuota terpusat.</p>
+<footer class="foot"><div class="w">
+ <span>&copy; 2026 TEMAN RAPAT (<a href="https://rapat.co">rapat.co</a>), dulu bernama TOM'STT AI</span>
+ <span><a href="tutorial.html">Panduan dan FAQ</a></span>
+</div></footer>
 
-        <div class="price-grid" style="max-width: 900px; margin: 0 auto 40px;">
-            <div class="price-card" style="background: #f0f7ff; border: 2px solid #0369a1;">
-                <div class="price-name" style="color: #0369a1;">🏛️ B2G/B2B Standard</div>
-                <div class="price-tag" style="color: #0369a1;">Rp 5.900.000</div>
-                <ul class="price-features">
-                    <li><span>⏱️&nbsp; <b>Tangki Kuota:</b>&nbsp; 550 Jam (33.000 Menit)</span></li>
-                    <li><span>👥&nbsp; <b>Staf:</b>&nbsp; Maks 15 Akun</span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 35x per Sesi</span></li>
-                    <li><span>💬&nbsp; <b>Chatbot Gratis:</b>&nbsp; 50x per Dokumen</span></li>
-                    <li><span>🗂️&nbsp; <b>Arsip:</b>&nbsp; Akses Riwayat Cloud</span></li>
-                    <li><span>🛡️&nbsp; <b>Keamanan:</b>&nbsp; Mode Zero Retention</span></li>
-                    <li><span>📊&nbsp; <b>Pantauan:</b>&nbsp; Dashboard Analitik Staf</span></li>
-                    <li><span>📄&nbsp; <b>Dokumen Resmi:</b>&nbsp; SPJ & Sertifikat Digital</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price" style="background: #0369a1; color: #FFF; border: none;">Hubungi Kami</a>
-            </div>
-
-            <div class="price-card" style="background: #f0f4ff; border: 2px solid #0056b3;">
-                <div class="badge" style="background: #0056b3;">Terbaik untuk Instansi</div>
-                <div class="price-name" style="color: #0056b3;">🏛️ B2G/B2B Ultimate</div>
-                <div class="price-tag" style="color: #0056b3;">Rp 9.900.000</div>
-                <ul class="price-features">
-                    <li><span>⏱️&nbsp; <b>Tangki Kuota:</b>&nbsp; 1.100 Jam (66.000 Menit)</span></li>
-                    <li><span>👥&nbsp; <b>Staf:</b>&nbsp; Maks 30 Akun</span></li>
-                    <li><span>🧠&nbsp; <b>Buat Dokumen AI:</b>&nbsp; 35x per Sesi</span></li>
-                    <li><span>💬&nbsp; <b>Chatbot Gratis:</b>&nbsp; 50x per Dokumen</span></li>
-                    <li><span>🗂️&nbsp; <b>Arsip:</b>&nbsp; Akses Riwayat Cloud</span></li>
-                    <li><span>🛡️&nbsp; <b>Keamanan:</b>&nbsp; Mode Zero Retention</span></li>
-                    <li><span>📊&nbsp; <b>Pantauan:</b>&nbsp; Dashboard Analitik Staf</span></li>
-                    <li><span>📄&nbsp; <b>Dokumen Resmi:</b>&nbsp; SPJ & Sertifikat Digital</span></li>
-                </ul>
-                <a href="https://rapat.co" class="btn-price" style="background: #0056b3; color: #FFF; border: none;">Hubungi Kami</a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p class="copyright-line">&copy; 2026 <a href="https://rapat.co">TEMAN RAPAT</a> (rapat.co) &middot; TOM'STT AI (tom-stt.com)</p>
-        <p>Hak Cipta Dilindungi Undang-Undang.</p>
-    </footer>
-
+<script>
+(function(){
+ var bar=document.getElementById('bar');
+ function s(){bar.classList.toggle('scrolled',window.scrollY>8)}
+ window.addEventListener('scroll',s,{passive:true});s();
+ var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+ function pilih(t,fokus){
+  tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+  if(fokus)t.focus();
+ }
+ tabs.forEach(function(t,i){
+  t.addEventListener('click',function(){pilih(t)});
+  t.addEventListener('keydown',function(e){
+   var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+   if(j===null)return;e.preventDefault();pilih(tabs[(j+tabs.length)%tabs.length],true);
+  });
+ });
+})();
+</script>
 </body>
 </html>
