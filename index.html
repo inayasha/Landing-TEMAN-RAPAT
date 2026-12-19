@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TEMAN RAPAT | Notulen dan Laporan Rapat Otomatis</title>
 <meta name="description" content="Upload atau rekam rapat. TEMAN RAPAT menulis transkrip lalu menyusun notulen, laporan, risalah, dan dokumen lain dalam format Word.">
-<meta name="theme-color" content="#14213a">
+<meta name="theme-color" content="#0f1a2e">
 <link rel="canonical" href="https://info.rapat.co/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TEMAN RAPAT">
@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#14213a;--soft:#4b5874;--rule:#dfe4ec;--bg:#f6f8fb;--blue:#1846a3;--blue-d:#12377f;--mark:#ffd08a;--orange:#b9560f;--navy-rule:#33425f;--navy-soft:#c3cbdb;--navy-2:#24324f}
+:root{--ink:#0f1a2e;--soft:#4b5874;--rule:#dfe4ec;--bg:#f6f8fb;--blue:#a61e22;--blue-d:#851619;--mark:#ffd08a;--orange:#0f1a2e;--navy-rule:#2a3752;--navy-soft:#d3dae8;--navy-2:#1b2740}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -116,7 +116,8 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
 .plan .n{font-size:15px;color:#fff;margin-bottom:14px;font-weight:500}
 .plan ul{list-style:none;font-size:14px;line-height:1.45;color:var(--navy-soft);display:grid;gap:6px;margin-bottom:20px}
 .plan ul b{color:#fff;font-weight:600}
-.plan a{font-weight:700;font-size:15px;color:var(--mark);margin-top:auto;padding:4px 0 18px}
+.plan a{font-weight:700;font-size:15px;color:var(--ink);background:#fff;border-radius:999px;padding:9px 18px;margin:auto 0 20px;align-self:flex-start;text-decoration:none}
+.plan a:hover{background:var(--navy-soft)}
 .plan a:hover{color:#fff}
 .plans.c2 .plan .rp{font-size:32px}
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;border-top:1px solid var(--navy-rule);padding-top:28px}
@@ -161,16 +162,28 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
  .end{padding:64px 0}.end h2{font-size:26px}.end .btn{width:100%}
 }
 @media (max-width:420px){.steps{grid-template-columns:1fr}}
+
+.logo b{color:#e74c3c}
+.mn{display:none;align-items:center;gap:6px;font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:8px 12px 8px 10px;cursor:pointer;margin-left:auto}
+.mn svg{width:17px;height:17px}.mn .x{display:none}.bar.buka .mn .x{display:block}.bar.buka .mn .g{display:none}
+.pnl{display:none;border-top:1px solid var(--rule);background:#fff;box-shadow:0 18px 30px -18px rgba(15,26,46,.35)}
+.pnl a:not(.btn){display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);font-weight:500;font-size:17px;padding:16px 20px;border-bottom:1px solid var(--rule)}
+.pnl a svg{width:16px;height:16px;color:var(--soft)}
+.pnl .go{padding:16px 20px 20px}.pnl .go .btn{width:100%;padding:14px}
+@media (max-width:860px){.mn{display:inline-flex}.bar .btn.top{display:none}.bar.buka .pnl{display:block}.bar .w{gap:8px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke isi</a>
 
 <header class="bar" id="bar"><div class="w">
- <a class="logo" href="index.html"><img src="mic_logo.png" alt="" width="26" height="26">TEMAN RAPAT</a>
+ <a class="logo" href="index.html"><img src="mic_logo.png" alt="" width="26" height="26"><span>TEMAN <b>RAPAT</b></span></a>
  <nav aria-label="Menu utama"><a href="#cara">Cara kerja</a><a href="#fitur">Fitur</a><a href="#harga">Harga</a><a href="tutorial.html">Panduan dan FAQ</a></nav>
- <a class="btn" href="https://rapat.co">Buka aplikasi</a>
-</div></header>
+ <button type="button" class="mn" aria-expanded="false" aria-controls="pnl"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+ <a class="btn top" href="https://rapat.co">Buka aplikasi</a>
+</div>
+<div class="pnl" id="pnl"><a href="#cara">Cara kerja<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#fitur">Fitur<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#harga">Harga<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="tutorial.html">Panduan dan FAQ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><div class="go"><a class="btn" href="https://rapat.co">Buka aplikasi</a></div></div>
+</header>
 
 <main id="isi">
 <section class="hero"><div class="w">
@@ -310,6 +323,16 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
    if(j===null)return;e.preventDefault();pilih(tabs[(j+tabs.length)%tabs.length],true);
   });
  });
+})();
+</script>
+<script>
+(function(){var b=document.getElementById('bar'),m=b&&b.querySelector('.mn');if(!m)return;
+function t(o){b.classList.toggle('buka',o);m.setAttribute('aria-expanded',o);m.querySelector('span').textContent=o?'Tutup':'Menu'}
+m.addEventListener('click',function(){t(!b.classList.contains('buka'))});
+b.querySelectorAll('.pnl a').forEach(function(a){a.addEventListener('click',function(){t(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList.contains('buka')){t(false);m.focus()}});
+document.addEventListener('click',function(e){if(!b.contains(e.target))t(false)});
+window.addEventListener('resize',function(){if(innerWidth>860)t(false)});
 })();
 </script>
 </body>
