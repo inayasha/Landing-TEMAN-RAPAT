@@ -49,12 +49,22 @@ img{display:block;max-width:100%}
 .head{padding:56px 0 24px}
 .head h1{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-1.4px;max-width:18ch}
 .head p{font-size:19px;color:var(--soft);max-width:56ch;margin-top:18px}
-.toc{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.toc{display:none;gap:10px;flex-wrap:wrap;margin-top:26px}
+.jalan-w{display:block}
+@media (max-width:860px){.jalan-w{display:none}.toc{display:flex}}
 .toc a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;color:var(--soft)}
 .toc a:hover{border-color:var(--soft);color:var(--ink)}
 
-.head .w{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px 72px;align-items:center}
-.video{position:relative;width:280px;aspect-ratio:850/1920;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.head .w{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:24px 56px;align-items:center}
+.vp{background:var(--bg);border:1px solid var(--rule);border-radius:22px;padding:28px 0;display:flex;justify-content:center}
+.video{position:relative;width:280px;aspect-ratio:850/1920;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 10px 30px -12px rgba(15,26,46,.45)}
+.jalan{list-style:none;margin-top:30px;border-top:1px solid var(--rule)}
+.jalan a{display:grid;grid-template-columns:44px 1fr;column-gap:6px;align-items:baseline;text-decoration:none;color:var(--ink);padding:16px 4px 16px 0;border-bottom:1px solid var(--rule)}
+.jalan a:hover b{color:var(--blue)}
+.jalan i{font-style:normal;font-weight:800;font-size:26px;color:var(--blue);line-height:1;grid-row:1/3}
+.jalan b{font-size:17px;font-weight:700}
+.jalan span{font-size:15px;color:var(--soft)}
+.head .faq-l{display:inline-block;margin-top:18px;font-weight:700;font-size:15px;color:var(--ink)}
 .video button{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .video button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
 .video .play{position:relative;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;border-radius:999px;padding:12px 22px 12px 16px}
@@ -108,7 +118,8 @@ dialog .x svg{width:16px;height:16px}
  body{font-size:16px}
  .bar nav{display:none}.bar .btn{margin-left:auto;padding:9px 16px}
  .head{padding-top:28px}.head h1{font-size:34px;letter-spacing:-.8px}.head p{font-size:17px}
- .head .w{grid-template-columns:1fr;gap:32px}
+ .head .w{grid-template-columns:minmax(0,1fr);gap:32px}
+ .vp{background:none;border:0;padding:0}
  .video{margin:0 auto;width:min(280px,100%)}
  .steps{padding:56px 0 24px}
  .step{grid-template-columns:1fr;gap:22px;padding:32px 0}
@@ -147,13 +158,19 @@ dialog .x svg{width:16px;height:16px}
  <h1>Panduan menggunakan TEMAN RAPAT</h1>
  <p>Ubah rekaman rapat menjadi Notulen, Laporan, Ringkasan Eksekutif, Risalah, atau dokumen lain dalam empat langkah.</p>
  <div class="toc"><a href="#langkah-1">Login</a><a href="#langkah-2">Upload rekaman</a><a href="#langkah-3">Analisis AI</a><a href="#langkah-4">Download File Word</a><a href="#faq">FAQ</a></div>
+ <div class="jalan-w"><ol class="jalan">
+  <li><a href="#langkah-1"><i>1</i><b>Login atau daftar akun</b><span>Dengan Google atau email, di tab Akun.</span></a></li>
+  <li><a href="#langkah-2"><i>2</i><b>Upload rekaman audio</b><span>File mp3, m4a, atau wav, atau rekam langsung.</span></a></li>
+  <li><a href="#langkah-3"><i>3</i><b>Buat dokumen dan tanya AI</b><span>Pilih jenis dokumen, lalu tanya AI soal isi rapat.</span></a></li>
+  <li><a href="#langkah-4"><i>4</i><b>Download dokumen Word</b><span>Klik sekali, file .docx siap diedit.</span></a></li>
+ </ol><a class="faq-l" href="#faq">Lihat pertanyaan umum (FAQ)</a></div>
  </div>
- <div class="video">
+ <div class="vp"><div class="video">
   <button type="button" id="putar" aria-label="Putar video panduan">
    <img src="video-sampul.jpg" alt="" width="360" height="813">
    <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Putar video panduan</span>
   </button>
- </div>
+ </div></div>
 </div></section>
 
 <section class="steps" id="langkah"><div class="w">
