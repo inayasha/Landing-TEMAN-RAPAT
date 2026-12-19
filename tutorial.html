@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TEMAN RAPAT">
 <meta property="og:title" content="Panduan dan FAQ | TEMAN RAPAT">
-<meta property="og:description" content="Cara memakai TEMAN RAPAT dalam empat langkah, plus jawaban seputar paket dan pembayaran.">
+<meta property="og:description" content="Cara menggunakan TEMAN RAPAT dalam empat langkah, plus jawaban seputar paket dan pembayaran.">
 <meta property="og:url" content="https://info.rapat.co/tutorial.html">
 <meta property="og:image" content="https://info.rapat.co/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -46,14 +46,15 @@ img{display:block;max-width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;background:var(--blue);color:#fff;white-space:nowrap}
 .btn:hover{background:var(--blue-d)}
 
-.head{padding:56px 0 0}
+.head{padding:56px 0 24px}
 .head h1{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-1.4px;max-width:18ch}
 .head p{font-size:19px;color:var(--soft);max-width:56ch;margin-top:18px}
 .toc{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .toc a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;color:var(--soft)}
 .toc a:hover{border-color:var(--soft);color:var(--ink)}
 
-.video{margin-top:44px;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--ink);max-width:880px}
+.head .w{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px 72px;align-items:center}
+.video{position:relative;width:280px;aspect-ratio:850/1920;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 0 0 1px var(--rule)}
 .video button{all:unset;cursor:pointer;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .video button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
 .video .play{position:relative;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;border-radius:999px;padding:12px 22px 12px 16px}
@@ -107,7 +108,8 @@ dialog .x svg{width:16px;height:16px}
  body{font-size:16px}
  .bar nav{display:none}.bar .btn{margin-left:auto;padding:9px 16px}
  .head{padding-top:28px}.head h1{font-size:34px;letter-spacing:-.8px}.head p{font-size:17px}
- .video{margin-top:32px}
+ .head .w{grid-template-columns:1fr;gap:32px}
+ .video{margin:0 auto;width:min(280px,100%)}
  .steps{padding:56px 0 24px}
  .step{grid-template-columns:1fr;gap:22px;padding:32px 0}
  .step h2{font-size:23px}
@@ -129,12 +131,14 @@ dialog .x svg{width:16px;height:16px}
 
 <main id="isi">
 <section class="head"><div class="w">
- <h1>Panduan memakai TEMAN RAPAT</h1>
+ <div class="head-t">
+ <h1>Panduan menggunakan TEMAN RAPAT</h1>
  <p>Ubah rekaman rapat menjadi Notulen, Laporan, Ringkasan Eksekutif, Risalah, atau dokumen lain dalam empat langkah.</p>
- <div class="toc"><a href="#langkah-1">Login</a><a href="#langkah-2">Upload rekaman</a><a href="#langkah-3">Analisis AI</a><a href="#langkah-4">Download Word</a><a href="#faq">FAQ</a></div>
+ <div class="toc"><a href="#langkah-1">Login</a><a href="#langkah-2">Upload rekaman</a><a href="#langkah-3">Analisis AI</a><a href="#langkah-4">Download File Word</a><a href="#faq">FAQ</a></div>
+ </div>
  <div class="video">
   <button type="button" id="putar" aria-label="Putar video panduan">
-   <img src="https://i.ytimg.com/vi/ZYjj_sqRslU/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+   <img src="video-sampul.jpg" alt="" width="360" height="813">
    <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Putar video panduan</span>
   </button>
  </div>
@@ -148,7 +152,7 @@ dialog .x svg{width:16px;height:16px}
    <p>Untuk menjaga kerahasiaan dokumen Anda, seluruh proses dienkripsi di dalam akun personal. Buka tab <b>Akun</b> pada aplikasi.</p>
    <ul>
     <li>Klik <b>Lanjutkan dengan Google</b>, atau daftar dengan email.</li>
-    <li>Bila memakai email: masukkan email dan buat password.</li>
+    <li>Bila menggunakan email: masukkan email dan buat password.</li>
     <li>Cek kotak masuk (Inbox atau Spam) untuk link verifikasi.</li>
     <li>Login kembali setelah verifikasi berhasil.</li>
    </ul>
@@ -180,7 +184,7 @@ dialog .x svg{width:16px;height:16px}
     <li>Di tab <b>Analisis AI</b>, pilih mesin AI dan <b>Tingkat Rincian</b> (Ringkas, Sedang, Rinci, atau Sangat Rinci).</li>
     <li>Klik jenis dokumen di <b>Dokumen Standar</b>: Notulen, Laporan, Ringkasan Eksekutif, Artikel Berita, Matriks RTL, Daftar Q&amp;A, Analisis SWOT, Transkrip Verbatim, Poin Penting, atau Ringkasan Catatan.</li>
     <li>Untuk kebutuhan khusus, buka <b>Dokumen Profesional</b>: risalah, berita acara, dan dokumen Hubungan Industrial, SDM, hingga kebijakan.</li>
-    <li>Pakai <b>Tanya AI</b> di bagian bawah untuk menanyakan detail rapat secara langsung.</li>
+    <li>Gunakan <b>Tanya AI</b> di bagian bawah untuk menanyakan detail rapat secara langsung.</li>
    </ul>
   </div>
   <figure><button type="button" class="zoom"><img src="https://res.cloudinary.com/tomstt/image/upload/v1773162633/3_Analisis_uayrgc.png" alt="Tampilan tab Analisis AI" loading="lazy"></button><figcaption>Klik gambar untuk memperbesar.</figcaption></figure>
@@ -211,13 +215,13 @@ dialog .x svg{width:16px;height:16px}
    <li><b>Tanpa langganan:</b> bayar per paket. Tidak ada tagihan bulanan otomatis.</li>
    <li><b>10 dokumen standar dan 27 dokumen profesional:</b> dari Notulen dan Laporan sampai Risalah Mediasi dan KAK.</li>
    <li><b>Tanya AI:</b> tanyakan detail isi rapat langsung ke AI.</li>
-   <li><b>Download Word:</b> hasil langsung berformat .docx dan siap cetak.</li>
+   <li><b>Download File Word:</b> hasil langsung berformat .docx dan siap cetak.</li>
    <li><b>Smart Deduction:</b> tiket dan saldo hanya terpotong bila proses berhasil.</li>
   </ul></div></details>
 
   <details><summary>Apa bedanya Paket All-In-One (AIO) dan Paket Reguler?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
-   <p><b>Paket AIO</b> memakai <b>Waktu AIO</b> (dalam menit) yang bebas dipakai untuk audio maupun teks, tanpa menghitung jumlah file. Durasi audio bebas selama Waktu AIO mencukupi, maksimal 10 jam per file. Jatah Buat Dokumen gratis (Fair Usage Policy) berlaku per dokumen: setiap file baru mendapat jatah penuh lagi.</p>
-   <p><b>Paket Reguler</b> memakai <b>tiket</b>. 1 tiket untuk 1 file audio atau teks, dengan batas durasi dan panjang teks sesuai paket. Jatah Buat Dokumen gratis berlaku per dokumen dan tidak diakumulasi ke file lain.</p>
+   <p><b>Paket AIO</b> menggunakan <b>Waktu AIO</b> (dalam menit) yang bebas digunakan untuk audio maupun teks, tanpa menghitung jumlah file. Durasi audio bebas selama Waktu AIO mencukupi, maksimal 10 jam per file. Jatah Buat Dokumen gratis (Fair Usage Policy) berlaku per dokumen: setiap file baru mendapat jatah penuh lagi.</p>
+   <p><b>Paket Reguler</b> menggunakan <b>tiket</b>. 1 tiket untuk 1 file audio atau teks, dengan batas durasi dan panjang teks sesuai paket. Jatah Buat Dokumen gratis berlaku per dokumen dan tidak diakumulasi ke file lain.</p>
   </div></details>
 
   <details><summary>Apakah harga paket ini termasuk mahal untuk sebuah transkriptor?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
@@ -226,21 +230,21 @@ dialog .x svg{width:16px;height:16px}
 
   <details><summary>Bisakah saya menumpuk (stacking) paket yang berbeda?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
    <p>Bisa. Pembelian paket baru otomatis menjumlahkan tiket dan bonus saldo, serta memperpanjang <b>masa aktif hingga maksimal 150 hari ke depan</b>.</p>
-   <p><b>Menumpuk Reguler dan AIO:</b> Anda boleh memiliki keduanya sekaligus. Sistem selalu memakai batas fasilitas (ukuran file dan jatah Buat Dokumen) dari paket tertinggi yang sedang aktif, dan memotong Waktu AIO lebih dulu. Bila Waktu AIO tidak cukup untuk sebuah file, sistem beralih memotong 1 tiket Reguler. Membeli paket kecil tidak akan menurunkan paket VIP atau AIO Anda.</p>
-   <p>Membeli VIP atau ENTERPRISE juga membuat sisa tiket LITE, STARTER, dan EKSEKUTIF Anda ikut memakai server prioritas.</p>
+   <p><b>Menumpuk Reguler dan AIO:</b> Anda boleh memiliki keduanya sekaligus. Sistem selalu menggunakan batas fasilitas (ukuran file dan jatah Buat Dokumen) dari paket tertinggi yang sedang aktif, dan memotong Waktu AIO lebih dulu. Bila Waktu AIO tidak cukup untuk sebuah file, sistem beralih memotong 1 tiket Reguler. Membeli paket kecil tidak akan menurunkan paket VIP atau AIO Anda.</p>
+   <p>Membeli VIP atau ENTERPRISE juga membuat sisa tiket LITE, STARTER, dan EKSEKUTIF Anda ikut menggunakan server prioritas.</p>
   </div></details>
 
   <details><summary>Bagaimana durasi audio dan panjang teks dihitung?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
-   <p>Durasi audio dihitung dari durasi file secara utuh. Upload teks (.txt) atau teks yang ditempel memotong <b>Waktu AIO</b> sesuai perkiraan panjang teks (pengguna AIO), atau <b>1 tiket</b> (pengguna Reguler).</p>
+   <p>Durasi audio dihitung dari durasi file secara utuh. Upload teks (.txt) atau teks yang di-paste memotong <b>Waktu AIO</b> sesuai perkiraan panjang teks (pengguna AIO), atau <b>1 tiket</b> (pengguna Reguler).</p>
   </div></details>
 
   <details><summary>Bagaimana jika file saya melebihi batas paket?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
    <p>File yang melebihi batas durasi atau panjang teks paket Anda <b>tidak diproses</b>, dan tiket maupun saldo tidak terpotong. Pilihannya:</p>
-   <ul><li>Beli paket dengan batas lebih besar (misalnya VIP atau ENTERPRISE).</li><li>Pakai Paket AIO, yang durasinya bebas selama Waktu AIO mencukupi (maks. 10 jam per file).</li><li>Potong rekaman menjadi beberapa file.</li></ul>
+   <ul><li>Beli paket dengan batas lebih besar (misalnya VIP atau ENTERPRISE).</li><li>Gunakan Paket AIO, yang durasinya bebas selama Waktu AIO mencukupi (maks. 10 jam per file).</li><li>Potong rekaman menjadi beberapa file.</li></ul>
   </div></details>
 
   <details><summary>Apa fungsi Saldo Utama?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
-   <p>Saldo Utama dipakai setelah jatah gratis habis: <b>Rp 1.000 per Buat Dokumen</b> dan <b>Rp 1.000 per pertanyaan Tanya AI</b>. Saldo Utama juga dipakai untuk Upload Gambar.</p>
+   <p>Saldo Utama digunakan setelah jatah gratis habis: <b>Rp 1.000 per Buat Dokumen</b> dan <b>Rp 1.000 per pertanyaan Tanya AI</b>. Saldo Utama juga digunakan untuk Upload Gambar.</p>
    <p>Saldo Utama bisa diisi lewat Top-Up mulai Rp 10.000 (ditambah biaya layanan Rp 3.000). Setiap paket juga memberi bonus saldo.</p>
   </div></details>
 
@@ -261,7 +265,7 @@ dialog .x svg{width:16px;height:16px}
   </div></details>
 
   <details><summary>Bagaimana jika proses AI gagal?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
-   <p>Sistem memakai <b>Smart Deduction</b>: tiket dan saldo hanya dipotong bila proses berhasil. Bila satu mesin AI sedang sibuk, dokumen dialihkan otomatis ke mesin lain.</p>
+   <p>Sistem menggunakan <b>Smart Deduction</b>: tiket dan saldo hanya dipotong bila proses berhasil. Bila satu mesin AI sedang sibuk, dokumen dialihkan otomatis ke mesin lain.</p>
   </div></details>
 
   <details><summary>Apakah aman untuk dokumen rahasia instansi?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
@@ -269,7 +273,7 @@ dialog .x svg{width:16px;height:16px}
   </div></details>
 
   <details><summary>Apa itu Paket B2G/B2B?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="ans">
-   <p>Lisensi untuk instansi pemerintah dan perusahaan. Seluruh staf memakai satu <b>Waktu Instansi</b> bersama: 550 jam untuk Standard (maks. 15 akun) dan 1.100 jam untuk Ultimate (maks. 30 akun). Buat Dokumen 35x per dokumen, Tanya AI 50x per dokumen, masa aktif 270 hari (akumulasi maks. 365 hari).</p>
+   <p>Lisensi untuk instansi pemerintah dan perusahaan. Seluruh staf menggunakan satu <b>Waktu Instansi</b> bersama: 550 jam untuk Standard (maks. 15 akun) dan 1.100 jam untuk Ultimate (maks. 30 akun). Buat Dokumen 35x per dokumen, Tanya AI 50x per dokumen, masa aktif 270 hari (akumulasi maks. 365 hari).</p>
    <p>Termasuk Panel Admin instansi untuk mengelola staf, co-branding nama instansi, AI Custom Template untuk format laporan instansi, Invoice dan Sertifikat Lisensi untuk SPJ, serta pilihan mode Zero Data Retention.</p>
   </div></details>
 
@@ -300,7 +304,7 @@ dialog .x svg{width:16px;height:16px}
  var v=document.getElementById('putar');
  v.addEventListener('click',function(){
   var f=document.createElement('iframe');
-  f.src='https://www.youtube-nocookie.com/embed/ZYjj_sqRslU?autoplay=1&rel=0';
+  f.src='https://www.youtube-nocookie.com/embed/ZYjj_sqRslU?autoplay=1&rel=0&playsinline=1';
   f.title='Video panduan TEMAN RAPAT';
   f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   f.allowFullscreen=true;
