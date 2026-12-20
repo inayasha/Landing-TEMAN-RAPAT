@@ -222,7 +222,7 @@ dialog .x svg{width:16px;height:16px}
 .t3d .plans{border-top:0;gap:14px;perspective:1600px}
 .t3d .plan,.t3d .plans.c5 .plan:nth-child(3){border-radius:16px;margin-right:0;padding:22px 18px 4px;border-right:1px solid #2a3752}
 .t3d .plan:last-child{border-right:1px solid #2a3752}
-.t3d #p-reg .plan:nth-child(3){--tz:28px;border-color:var(--blue);box-shadow:0 30px 60px -30px rgba(0,0,0,.85),0 0 50px -16px rgba(217,58,47,.55)}
+.t3d #p-reg .plan:nth-child(3),.t3d #p-aio .plan:nth-child(3){--tz:28px;border-color:var(--blue);box-shadow:0 30px 60px -30px rgba(0,0,0,.85),0 0 50px -16px rgba(217,58,47,.55)}
 .t3d .plan a{color:#0b1322}
 .t3d .seg button[aria-selected=true]{color:#0b1322}
 .t3d .best{color:#0b1322}
@@ -283,7 +283,7 @@ dialog .x svg{width:16px;height:16px}
  .t3d .kinds{--bx:6deg;--by:0deg}
  .t3d .plan,.t3d .plans.c5 .plan:nth-child(3){padding:18px 16px 4px;border-bottom:1px solid #2a3752}
  .t3d .plan:last-child{border-bottom:1px solid #2a3752}
- .t3d #p-reg .plan:nth-child(3){--tz:0px}
+ .t3d #p-reg .plan:nth-child(3),.t3d #p-aio .plan:nth-child(3){--tz:0px}
  .t3d .end .w{padding:28px 20px;margin:0 16px}
  .t3d .vp{--by:0deg;--bx:10deg;padding:22px 0}
  .t3d .step figure{--by:0deg!important;--bx:6deg}
@@ -296,6 +296,7 @@ dialog .x svg{width:16px;height:16px}
  .t3d .chips span{animation:none}
  .t3d .hint i::after{animation:none}
 }
+@media (max-width:360px){.plan h3{white-space:normal}.plan .rp,.plans.c2 .plan .rp{font-size:19px}.plan>*{min-width:0}}
 </style>
 <script>(function(){try{if(localStorage.getItem('tr-tema')==='3d')document.documentElement.classList.add('t3d')}catch(e){}})();</script>
 </head>
