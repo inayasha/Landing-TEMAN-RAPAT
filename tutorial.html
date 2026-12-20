@@ -138,7 +138,156 @@ dialog .x svg{width:16px;height:16px}
 .pnl a svg{width:16px;height:16px;color:var(--soft)}
 .pnl .go{padding:16px 20px 20px}.pnl .go .btn{width:100%;padding:14px}
 @media (max-width:860px){.mn{display:inline-flex}.bar .btn.top{display:none}.bar.buka .pnl{display:block}.bar .w{gap:8px}}
+
+/* ===== pemilih Tampilan ===== */
+.tw{position:relative}
+.tb{display:inline-flex;align-items:center;gap:7px;font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:transparent;border:1.5px solid var(--rule);border-radius:999px;padding:8px 13px;cursor:pointer}
+.tb:hover{border-color:var(--soft)}
+.tb svg{width:16px;height:16px}
+.pop{display:none;position:absolute;right:0;top:calc(100% + 10px);background:#fff;border:1px solid var(--rule);border-radius:14px;padding:8px;box-shadow:0 18px 40px -12px rgba(15,26,46,.35);z-index:12}
+.tw.buka .pop{display:block}
+.tpl{display:flex;gap:6px}
+.tpl button{font:inherit;font-weight:700;font-size:14px;color:var(--ink);background:transparent;border:1.5px solid var(--rule);border-radius:10px;padding:9px 14px;display:flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
+.tpl button svg{width:16px;height:16px}
+.tpl button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--rule);font-weight:500;font-size:17px}
+.bar .w>.tw{margin-left:0}
+@media (max-width:860px){.bar .tw{display:none}}
+
+/* ===== tema 3D ===== */
+.t3d{--ink:#f2f4f8;--soft:#aeb8cc;--rule:#26324c;--bg:#121c31;--blue:#d93a2f;--blue-d:#b52a21;--orange:#fff;--navy-rule:#2a3752;--navy-soft:#c9d1e0;--navy-2:#1b2740;--acc:#f26a5e;color-scheme:dark}
+.t3d body{background:#0b1322;color:var(--ink)}
+.t3d mark{color:#0b1322}
+.t3d .skip:focus{background:#fff;color:#0b1322}
+.t3d .bar{background:rgba(11,19,34,.86)}
+.t3d .bar nav a{color:#c9d1e0}.t3d .bar nav a:hover{color:#fff}
+.t3d .btn{background:var(--blue);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.t3d .btn:hover{background:var(--blue-d)}
+.t3d .btn.q{background:#fff;color:#0b1322;box-shadow:none}.t3d .btn.q:hover{background:#d3dae8}
+.t3d .mn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.6);color:#fff}
+.t3d .pnl{background:#0f1a2e;box-shadow:0 18px 30px -18px rgba(0,0,0,.7)}
+.t3d .pop{background:#152038;border-color:#2a3752;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.t3d .tb{border-color:rgba(255,255,255,.45)}
+.t3d .tpl button{border-color:#2a3752;color:#dfe4ee}
+.t3d .tpl button[aria-pressed=true]{background:#fff;color:#0b1322;border-color:#fff}
+.t3d .ic{color:var(--acc)}
+.t3d .foot{border-top-color:var(--rule)}
+
+/* kartu miring: dasar transform, digerakkan pointer lewat --rx/--ry */
+.t3d [data-t]{transform:perspective(var(--pp,1200px)) rotateX(calc(var(--bx,0deg) + var(--rx,0deg))) rotateY(calc(var(--by,0deg) + var(--ry,0deg))) translateZ(var(--tz,0px));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;will-change:transform}
+.t3d .kartu,.t3d ol.steps li,.t3d .plan,.t3d .rules>div,.t3d .step figure,.t3d .done,.t3d .vp,.t3d .jalan-w{background:linear-gradient(180deg,#152038,#0f1a2e);border:1px solid #2a3752;box-shadow:0 30px 60px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* hero 3D (beranda) */
+.stage3d{display:none}
+.t3d.glok .stage3d{display:block;height:380vh;position:relative;margin-top:-68px}
+.t3d .stage3d .view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.t3d .c3d{position:absolute;inset:0;width:100%;height:100%;display:block}
+.t3d .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,19,34,.94) 0,rgba(11,19,34,.74) 36%,rgba(11,19,34,0) 62%)}
+.t3d .blk{position:absolute;top:50%;margin-top:-10px;left:max(24px,calc((100vw - 1160px)/2 + 24px));width:min(580px,46vw);translate:0 -50%;opacity:0}
+.t3d .blk h1,.t3d .blk .h{font-size:clamp(36px,4.1vw,54px);line-height:1.08;font-weight:800;letter-spacing:-1.4px;color:#fff}
+.t3d .blk .lead,.t3d .blk .l{font-size:18px;color:#c3cbdb;margin:18px 0 26px;max-width:52ch}
+.t3d .blk .was{color:#8d98b0}
+.t3d .hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:14px;color:#c3cbdb;pointer-events:none}
+.t3d .hint i{display:block;margin:6px auto 0;width:22px;height:34px;border:2px solid #c3cbdb;border-radius:12px;position:relative}
+.t3d .hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;border-radius:2px;background:#c3cbdb;transform:translateX(-50%);animation:t3dg 1.8s infinite}
+@keyframes t3dg{0%{opacity:1;transform:translate(-50%,0)}80%,100%{opacity:0;transform:translate(-50%,12px)}}
+.t3d.glok .hero{padding-top:24px}
+.t3d .hero .demo{--bx:14deg;--pp:1600px;transform-origin:50% 0;background:#0f1a2e;border-color:#2a3752;box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 90px -30px rgba(217,58,47,.45)}
+.t3d .hero .demo:hover{--bx:0deg}
+.t3d .pane+.pane{background:#121d33;border-color:#2a3752}
+.t3d .pane h2{color:var(--soft)}
+.t3d .turn .t{color:#8d98b0}
+
+/* cara kerja: anak tangga */
+.t3d ol.steps{perspective:1200px}
+.t3d ol.steps li{border-radius:16px;border-top:2px solid var(--acc);padding:22px 20px 24px;--bx:16deg;--pp:900px}
+.t3d ol.steps li:nth-child(2){--tz:18px}.t3d ol.steps li:nth-child(3){--tz:36px}.t3d ol.steps li:nth-child(4){--tz:54px}
+.t3d ol.steps li:hover{--bx:0deg}
+.t3d ol.steps li::before{color:transparent;-webkit-text-stroke:1.5px var(--acc);font-size:46px;text-shadow:0 0 24px rgba(242,106,94,.35)}
+
+/* fitur: ikon jadi ubin timbul */
+.t3d .item{border-top-color:var(--rule)}
+.t3d .item .ic{width:44px;height:44px;padding:9px;background:#16223a;border:1px solid #2a3752;border-radius:12px;box-shadow:0 6px 0 #060b15,0 14px 24px -10px rgba(0,0,0,.8);transform:perspective(300px) rotateX(20deg)}
+/* dek dokumen */
+.t3d .kinds{border-radius:18px;--bx:10deg;--by:-8deg;--pp:1400px;background:radial-gradient(120% 80% at 70% 0,rgba(217,58,47,.16),transparent 60%),linear-gradient(180deg,#152038,#0f1a2e);border:1px solid #2a3752;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.t3d .chips{transform-style:preserve-3d;gap:10px}
+.t3d .chips span{background:#f4f1f0;color:#0f1a2e;border:0;border-top:3px solid #a61e22;border-radius:6px;font-weight:700;padding:7px 13px;box-shadow:0 12px 20px -10px rgba(0,0,0,.8);transform:translateZ(var(--z,10px)) rotate(var(--r,0deg));animation:t3da 7s ease-in-out infinite;animation-delay:var(--d,0s);transition:transform .25s}
+.t3d .chips span:nth-child(3n+1){--r:-2deg;--z:14px;--d:-1s}.t3d .chips span:nth-child(3n+2){--r:1.5deg;--z:26px;--d:-3s}.t3d .chips span:nth-child(3n){--r:-.5deg;--z:6px;--d:-5s}
+.t3d .chips span:hover{animation-play-state:paused;transform:translateZ(60px) rotate(0) scale(1.06)}
+@keyframes t3da{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.t3d .cats li{border-bottom-color:var(--rule)}.t3d .cats b{color:#fff}
+
+/* harga */
+.t3d .price{background:radial-gradient(70% 50% at 50% 0,rgba(217,58,47,.14),transparent 70%),#0b1322}
+.t3d .plans{border-top:0;gap:14px;perspective:1600px}
+.t3d .plan,.t3d .plans.c5 .plan:nth-child(3){border-radius:16px;margin-right:0;padding:22px 18px 4px;border-right:1px solid #2a3752}
+.t3d .plan:last-child{border-right:1px solid #2a3752}
+.t3d #p-reg .plan:nth-child(3){--tz:28px;border-color:var(--blue);box-shadow:0 30px 60px -30px rgba(0,0,0,.85),0 0 50px -16px rgba(217,58,47,.55)}
+.t3d .plan a{color:#0b1322}
+.t3d .seg button[aria-selected=true]{color:#0b1322}
+.t3d .best{color:#0b1322}
+.t3d .rules{border-top:0;gap:14px}
+.t3d .rules>div{border-radius:14px;padding:20px}
+.t3d .end .w{border-radius:22px;padding:40px;background:radial-gradient(90% 120% at 100% 0,rgba(217,58,47,.28),transparent 60%),linear-gradient(180deg,#152038,#0f1a2e);border:1px solid #2a3752;--bx:6deg;max-width:1112px}
+
+/* tutorial */
+.t3d .head{position:relative;overflow:hidden}
+.t3d .head>.w{position:relative;z-index:1}
+.t3d .latar3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.t3d .head p{color:#c3cbdb}
+.t3d .vp{border-radius:22px;--by:-14deg;--bx:4deg;--pp:1300px;background:linear-gradient(180deg,rgba(21,32,56,.75),rgba(15,26,46,.75))}
+.t3d .vp:hover{--by:0deg;--bx:0deg}
+.t3d .video{box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 60px -20px rgba(217,58,47,.5)}
+.t3d .video .play{color:#0b1322}
+.t3d .jalan-w{border-radius:16px;padding:6px 20px 18px;--bx:6deg;--by:6deg}
+.t3d .jalan{margin-top:0;border-top:0}
+.t3d .jalan a:last-child{border-bottom-color:var(--rule)}
+.t3d .jalan li:last-child a{border-bottom:0}
+.t3d .jalan i{color:transparent;-webkit-text-stroke:1.2px var(--acc)}
+.t3d .jalan a:hover b{color:var(--acc)}
+.t3d .toc a{color:#c9d1e0;border-color:#2a3752;background:#121d33}
+.t3d .step{border-top-color:var(--rule)}
+.t3d .step .no{color:var(--acc)}
+.t3d .step figure{border-radius:16px;--pp:1400px}
+.t3d .step:nth-of-type(odd) figure{--by:-12deg}.t3d .step:nth-of-type(even) figure{--by:12deg}
+.t3d .step figure:hover{--by:0deg}
+.t3d .done{border-radius:14px;border-left:4px solid var(--blue);--bx:8deg}
+.t3d .faq{background:radial-gradient(60% 40% at 0 0,rgba(217,58,47,.12),transparent 70%),#0e172a}
+.t3d .faq-list{border-top:0}
+.t3d details{background:linear-gradient(180deg,#152038,#101a2f);border:1px solid #2a3752;border-radius:14px;padding:0 20px;margin-bottom:10px;transition:transform .3s}
+.t3d details[open]{transform:perspective(1200px) translateZ(14px);border-color:#3a4868}
+.t3d summary svg{color:var(--acc)}
+.t3d dialog .x{color:#0b1322}
+
+.t3d-pesan{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:#fff;color:#0b1322;font-weight:600;font-size:14px;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:min(92vw,520px);text-align:center}
+
+@media (max-width:860px){
+ .t3d [data-t]{--rx:0deg;--ry:0deg}
+ .t3d .shade{background:linear-gradient(180deg,rgba(11,19,34,.95) 0,rgba(11,19,34,.82) 48%,rgba(11,19,34,0) 72%)}
+ .t3d .blk{top:88px;translate:none;margin-top:0;left:20px;right:20px;width:auto}
+ .t3d .blk h1,.t3d .blk .h{font-size:clamp(27px,7.6vw,34px);letter-spacing:-.9px}
+ .t3d .blk .lead,.t3d .blk .l{font-size:15.5px;margin:12px 0 18px;line-height:1.55}
+ .t3d .blk .was{display:none}
+ .t3d .hero .demo{--bx:8deg}
+ .t3d ol.steps li{--bx:10deg;--tz:0px!important;padding:16px 14px 18px}
+ .t3d .kinds{--bx:6deg;--by:0deg}
+ .t3d .plan,.t3d .plans.c5 .plan:nth-child(3){padding:18px 16px 4px;border-bottom:1px solid #2a3752}
+ .t3d .plan:last-child{border-bottom:1px solid #2a3752}
+ .t3d #p-reg .plan:nth-child(3){--tz:0px}
+ .t3d .end .w{padding:28px 20px;margin:0 16px}
+ .t3d .vp{--by:0deg;--bx:10deg;padding:22px 0}
+ .t3d .step figure{--by:0deg!important;--bx:6deg}
+ .t3d details{padding:0 16px}
+ .t3d .plans.c5,.t3d .plans.c3,.t3d .plans.c2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:360px){.t3d .plan .rp,.t3d .plans.c2 .plan .rp{font-size:19px}.t3d .plan h3{white-space:normal}}
+@media (prefers-reduced-motion:reduce){
+ .t3d [data-t],.t3d details{transition:none}
+ .t3d .chips span{animation:none}
+ .t3d .hint i::after{animation:none}
+}
 </style>
+<script>(function(){try{if(localStorage.getItem('tr-tema')==='3d')document.documentElement.classList.add('t3d')}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#isi">Langsung ke isi</a>
@@ -147,9 +296,10 @@ dialog .x svg{width:16px;height:16px}
  <a class="logo" href="index.html"><img src="mic_logo.png" alt="" width="26" height="26"><span>TEMAN <b>RAPAT</b></span></a>
  <nav aria-label="Menu utama"><a href="index.html">Beranda</a><a href="#langkah">Langkah</a><a href="#faq">FAQ</a><a href="index.html#harga">Harga</a></nav>
  <button type="button" class="mn" aria-expanded="false" aria-controls="pnl"><svg class="g" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+ <div class="tw"><button type="button" class="tb" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Tampilan</button><div class="pop" role="group" aria-label="Pilih tampilan"><div class="tpl"><button type="button" data-t="klasik" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Klasik</button><button type="button" data-t="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button></div></div></div>
  <a class="btn top" href="https://rapat.co">Buka aplikasi</a>
 </div>
-<div class="pnl" id="pnl"><a href="index.html">Beranda<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#langkah">Langkah<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#faq">FAQ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="index.html#harga">Harga<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><div class="go"><a class="btn" href="https://rapat.co">Buka aplikasi</a></div></div>
+<div class="pnl" id="pnl"><a href="index.html">Beranda<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#langkah">Langkah<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="#faq">FAQ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a href="index.html#harga">Harga<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><div class="pl"><span>Tampilan</span><div class="tpl"><button type="button" data-t="klasik" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Klasik</button><button type="button" data-t="3d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>3D</button></div></div><div class="go"><a class="btn" href="https://rapat.co">Buka aplikasi</a></div></div>
 </header>
 
 <main id="isi">
@@ -357,6 +507,21 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.classList
 document.addEventListener('click',function(e){if(!b.contains(e.target))t(false)});
 window.addEventListener('resize',function(){if(innerWidth>860)t(false)});
 })();
+</script>
+<script>
+(function(){var H=document.documentElement,tw=document.querySelector('.tw'),tb=tw&&tw.querySelector('.tb');
+function cur(){return H.classList.contains('t3d')?'3d':'klasik'}
+function tandai(){[].forEach.call(document.querySelectorAll('.tpl button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-t')===cur())})}
+function muat(){if(window.__t3d){window.__t3d.mulai();return}var s=document.createElement('script');s.src='tema-3d.js?v=8';document.body.appendChild(s)}
+function tutup(){if(tw){tw.classList.remove('buka');tb.setAttribute('aria-expanded','false')}}
+if(tb){tb.addEventListener('click',function(e){e.stopPropagation();var o=!tw.classList.contains('buka');tw.classList.toggle('buka',o);tb.setAttribute('aria-expanded',o)});
+ document.addEventListener('click',function(e){if(!tw.contains(e.target))tutup()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tw.classList.contains('buka')){tutup();tb.focus()}})}
+[].forEach.call(document.querySelectorAll('.tpl button'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');try{localStorage.setItem('tr-tema',t)}catch(e){}
+ var br=document.getElementById('bar');if(br&&br.classList.contains('buka'))br.querySelector('.mn').click();
+ if(t===cur()){tutup();return}
+ if(t==='3d'){H.classList.add('t3d');tandai();tutup();window.scrollTo(0,0);muat()}else{location.reload()}})});
+tandai();if(cur()==='3d')muat();})();
 </script>
 </body>
 </html>
