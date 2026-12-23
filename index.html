@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TEMAN RAPAT | Notulen dan Laporan Rapat Otomatis</title>
-<meta name="description" content="Upload atau rekam rapat. TEMAN RAPAT menulis transkrip lalu menyusun notulen, laporan, risalah, dan dokumen lain dalam format Word.">
+<meta name="description" content="Gratis 30 menit audio setiap bulan. Upload atau rekam rapat, lalu TEMAN RAPAT menyusun notulen, laporan, risalah, dan dokumen lain dalam format Word.">
 <meta name="theme-color" content="#0f1a2e">
 <link rel="canonical" href="https://info.rapat.co/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TEMAN RAPAT">
 <meta property="og:title" content="TEMAN RAPAT | Notulen dan Laporan Rapat Otomatis">
-<meta property="og:description" content="Upload atau rekam rapat. TEMAN RAPAT menulis transkrip lalu menyusun notulen, laporan, dan risalah dalam format Word.">
+<meta property="og:description" content="Gratis 30 menit audio setiap bulan. Upload atau rekam rapat, lalu dapatkan notulen, laporan, dan risalah dalam format Word.">
 <meta property="og:url" content="https://info.rapat.co/">
-<meta property="og:image" content="https://info.rapat.co/og-image.png">
+<meta property="og:image" content="https://info.rapat.co/og-image.png?v=12">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="id_ID">
@@ -56,6 +56,7 @@ img{display:block;max-width:100%}
 .hero h1{font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-1.4px;max-width:24ch}
 .hero .lead{font-size:19px;color:var(--soft);max-width:54ch;margin:22px 0 30px}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
+.gr{flex-basis:100%;font-size:16px;color:var(--soft);margin-top:4px}.gr b{color:var(--ink);font-weight:700}
 .was{font-size:14px;color:var(--soft);margin-top:16px}
 .demo{margin-top:56px;display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}
 .pane{padding:28px 30px}
@@ -99,6 +100,12 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
 /* harga */
 .price{background:var(--ink);color:#fff}
 .price .lead{color:var(--navy-soft)!important}
+.awal{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.awal .plan,.awal .plan:last-child{margin:0;padding:24px 26px 6px;border:1px solid var(--navy-rule);border-radius:16px;background:var(--navy-2)}
+.awal .plan h3{color:#fff;font-size:17px;letter-spacing:.2px}
+.awal .plan .rp{font-size:34px}
+.lain{font-size:20px;font-weight:700;margin-top:48px}
+.lain+.seg{margin-top:16px}
 .seg{display:inline-flex;background:var(--navy-2);border-radius:999px;padding:4px;margin-top:36px}
 .seg button{font:inherit;font-weight:700;font-size:15px;color:var(--navy-soft);background:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
 .seg button[aria-selected="true"]{background:#fff;color:var(--ink)}
@@ -159,6 +166,7 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
  .plan ul{grid-column:1/3;margin:10px 0}
  .plan a{grid-column:1/3}
  .rules{grid-template-columns:1fr;gap:20px;margin-top:40px}
+ .awal{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}.awal .plan,.awal .plan:last-child{padding:18px 18px 4px}.awal .plan .rp{font-size:24px}.lain{margin-top:36px;font-size:18px}
  .end{padding:64px 0}.end h2{font-size:26px}.end .btn{width:100%}
 }
 @media (max-width:420px){.steps{grid-template-columns:1fr 1fr;gap:24px 16px}.steps li{padding-top:14px}.steps li::before{font-size:28px;margin-bottom:8px}.steps h3{font-size:16px;line-height:1.25}.steps p{font-size:15px;line-height:1.5}}
@@ -331,6 +339,8 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
  .t3d .hint i::after{animation:none}
 }
 @media (max-width:360px){.plan h3{white-space:normal}.plan .rp,.plans.c2 .plan .rp{font-size:19px}.plan>*{min-width:0}}
+.t3d .awal .plan,.t3d .awal .plan:last-child{padding:24px 26px 6px;background:linear-gradient(180deg,#152038,#0f1a2e);border:1px solid #2a3752}
+@media (max-width:860px){.t3d .awal .plan,.t3d .awal .plan:last-child{padding:18px 18px 4px}}
 </style>
 <script>(function(){try{if(localStorage.getItem('tr-tema')==='3d')document.documentElement.classList.add('t3d')}catch(e){}})();</script>
 </head>
@@ -349,9 +359,9 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
 
 <main id="isi">
 <section class="hero"><div class="w">
- <h1>Dari rekaman ke notulen, laporan, dan risalah, tanpa mengetik satu kata&nbsp;pun.</h1>
+ <h1>Dari rekaman ke notulen, laporan, dan 35 jenis dokumen lain, tanpa mengetik satu kata&nbsp;pun.</h1>
  <p class="lead">TEMAN RAPAT mendengarkan rekaman Anda, menulis transkripnya, lalu memilah keputusan dan tindak lanjut ke dalam notulen, laporan, risalah, atau dokumen lain yang siap di-Download dalam format Word.</p>
- <div class="acts"><a class="btn" href="https://rapat.co">Mulai sekarang</a><a class="btn q" href="#harga">Lihat harga</a></div>
+ <div class="acts"><a class="btn" href="https://rapat.co">Mulai gratis</a><a class="btn q" href="#harga">Lihat harga</a><p class="gr"><b>Gratis 30 menit audio setiap bulan.</b> Tanpa langganan.</p></div>
  <p class="was">Dulu bernama TOM'STT AI (tom-stt.com).</p>
 
  <div class="demo">
@@ -374,7 +384,7 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
  <h2 class="t">Dari rekaman ke dokumen Word dalam empat langkah.</h2>
  <p class="lead">Tanpa bot yang ikut masuk ke rapat. Anda yang memilih rekaman mana yang diproses.</p>
  <ol class="steps">
-  <li><h3>Masukkan rekaman</h3><p>Upload audio, rekam langsung, upload gambar, atau masukkan teks.</p></li>
+  <li><h3>Masukkan rekaman</h3><p>Upload audio, rekam langsung, upload gambar, atau upload dokumen.</p></li>
   <li><h3>Lihat transkrip</h3><p>Seluruh percakapan diketik ulang dan bisa Anda baca sebelum digunakan.</p></li>
   <li><h3>Pilih dokumen</h3><p>Pilih jenis dokumen dan tingkat rinciannya di tab Analisis AI.</p></li>
   <li><h3>Download File Word</h3><p>Dokumen tersusun rapi dalam file .docx dan siap diedit.</p></li>
@@ -386,9 +396,9 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
  <p class="lead">Masukkan rekaman sekali, lalu buat dokumen yang Anda butuhkan.</p>
  <div class="split">
   <div>
-   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg><div><h3>Rekam atau upload audio</h3><p>Upload file audio, atau rekam di tab Rekam Suara dengan tiga mode: Rekam Audio Utuh, Transkripsi Real Time, dan Desktop Recorder untuk merekam rapat Zoom di Windows.</p></div></div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3"/></svg><div><h3>Rekam atau upload audio</h3><p>Upload file audio, atau rekam di tab Rekam Suara. Rekam Audio Utuh bisa digunakan di handphone dan laptop. Untuk laptop tersedia juga Transkripsi Real Time untuk catatan cepat, dan Desktop Recorder untuk merekam rapat Zoom di Windows.</p></div></div>
    <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><div><h3>Upload gambar</h3><p>Foto catatan tangan, whiteboard, atau screenshot dokumen diubah menjadi teks, lalu dijadikan dokumen. Tersedia sesuai paket. Biaya dari Saldo: Rp 10.000 untuk gambar pertama, Rp 7.500 untuk gambar kedua, dan Rp 5.000 untuk gambar ketiga dan seterusnya. Waktu AIO dan tiket tidak terpotong. Paket B2G/B2B memotong Waktu Instansi: 15, 20, lalu 25 menit per gambar.</p></div></div>
-   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><div><h3>Upload atau paste teks</h3><p>Sudah punya transkrip? Upload file .txt atau paste teksnya langsung di tab Analisis AI.</p></div></div>
+   <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><div><h3>Upload dokumen</h3><p>Sudah punya transkrip atau catatan? Upload file .docx atau .txt di tab Analisis AI. Anda melihat dulu panjang teks dan paket yang akan dipotong sebelum diproses. Tersedia mulai paket EKSEKUTIF dan semua paket AIO.</p></div></div>
    <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><div><h3>Tingkat rincian</h3><p>Pilih Ringkas, Sedang, Rinci, atau Sangat Rinci. Isi tetap hanya dari yang dibicarakan, tanpa tambahan karangan.</p></div></div>
    <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg><div><h3>Beberapa mesin AI</h3><p>Pilih mesin AI yang Anda inginkan. Bila satu mesin sedang sibuk, dokumen dialihkan otomatis ke mesin lain.</p></div></div>
    <div class="item"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></svg><div><h3>Tanya AI</h3><p>Tanyakan keputusan, angka, atau siapa mengerjakan apa, langsung dari isi rapat.</p></div></div>
@@ -413,8 +423,14 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
 </div></section>
 
 <section class="sec price" id="harga"><div class="w">
- <h2 class="t">Bayar per paket, tanpa langganan.</h2>
+ <h2 class="t">Mulai gratis, lalu bayar per paket. Tanpa langganan.</h2>
  <p class="lead">Paket bisa ditumpuk. Tiket, bonus saldo, dan masa aktif terakumulasi, dengan masa aktif paling lama 150 hari. Bila Anda memiliki lebih dari satu paket, Anda bisa memilih paket yang digunakan sebelum memproses.</p>
+
+ <div class="awal">
+  <div class="plan"><h3>WAKTU GRATIS</h3><div class="rp">Rp 0</div><div class="n">30 menit audio setiap bulan</div><ul><li>Untuk setiap akun, cukup login</li><li>Dipotong sesuai durasi, maks. 5 file per bulan</li><li>Ekstrak AI (membuat dokumen) <b>2x</b> per file</li><li>Tanya AI 2x per file</li><li>Setiap tanggal 1 menjadi 30 menit lagi</li></ul><a href="https://rapat.co">Mulai gratis</a></div>
+  <div class="plan"><h3>SEKALI RAPAT</h3><div class="rp">Rp 15.000</div><div class="n">1 rekaman sampai 60 menit</div><ul><li>Untuk satu rapat yang perlu dibuatkan notulen</li><li>Ekstrak AI (membuat dokumen) <b>4x</b></li><li>Tanya AI 4x</li><li>Arsip sekali pakai</li><li>Aktif 7 hari</li></ul><a href="https://rapat.co">Beli SEKALI RAPAT</a></div>
+ </div>
+ <h3 class="lain">Untuk rapat yang lebih sering</h3>
 
  <div class="seg" role="tablist" aria-label="Jenis paket">
   <button role="tab" id="t-reg" aria-controls="p-reg" aria-selected="true">Reguler</button>
@@ -423,43 +439,43 @@ mark{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 88%,
  </div>
 
  <div class="panel" id="p-reg" role="tabpanel" aria-labelledby="t-reg">
-  <p class="sub">1 tiket untuk 1 file audio atau teks. Jatah Buat Dokumen gratis berlaku per dokumen.</p>
+  <p class="sub">1 tiket untuk 1 file. Upload dokumen tersedia mulai EKSEKUTIF. Jatah Ekstrak AI (membuat dokumen) berlaku per file.</p>
   <div class="plans c5">
-   <div class="plan"><h3>LITE</h3><div class="rp">Rp 29.000</div><div class="n">3 tiket</div><ul><li>Audio maks. 45 menit per file</li><li>Teks maks. 45.000 karakter</li><li>Buat Dokumen gratis <b>2x</b> per dokumen</li><li>Tanya AI gratis 2x per dokumen</li><li>Arsip sekali pakai</li><li>Aktif 14 hari</li><li>Bonus saldo Rp 2.500</li></ul><a href="https://rapat.co">Beli LITE</a></div>
-   <div class="plan"><h3>STARTER</h3><div class="rp">Rp 89.000</div><div class="n">10 tiket</div><ul><li>Audio maks. 60 menit per file</li><li>Teks maks. 60.000 karakter</li><li>Buat Dokumen gratis <b>4x</b> per dokumen</li><li>Tanya AI gratis 4x per dokumen</li><li>Arsip sekali pakai</li><li>Aktif 30 hari</li><li>Bonus saldo Rp 5.000</li></ul><a href="https://rapat.co">Beli STARTER</a></div>
-   <div class="plan"><h3>EKSEKUTIF <span class="best">Terlaris</span></h3><div class="rp">Rp 299.000</div><div class="n">30 tiket</div><ul><li>Audio maks. 90 menit per file</li><li>Teks maks. 90.000 karakter</li><li>Buat Dokumen gratis <b>8x</b> per dokumen</li><li>Tanya AI gratis 8x per dokumen</li><li>Arsip riwayat Cloud</li><li>Aktif 45 hari</li><li>Bonus saldo Rp 15.000</li></ul><a href="https://rapat.co">Beli EKSEKUTIF</a></div>
-   <div class="plan"><h3>VIP</h3><div class="rp">Rp 599.000</div><div class="n">65 tiket</div><ul><li>Audio maks. 150 menit per file</li><li>Teks maks. 150.000 karakter</li><li>Buat Dokumen gratis <b>12x</b> per dokumen</li><li>Tanya AI gratis 12x per dokumen</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 60 hari</li><li>Bonus saldo Rp 30.000</li></ul><a href="https://rapat.co">Beli VIP</a></div>
-   <div class="plan"><h3>ENTERPRISE</h3><div class="rp">Rp 1.199.000</div><div class="n">150 tiket</div><ul><li>Audio maks. 240 menit per file</li><li>Teks maks. 240.000 karakter</li><li>Buat Dokumen gratis <b>20x</b> per dokumen</li><li>Tanya AI gratis 20x per dokumen</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 90 hari</li><li>Bonus saldo Rp 75.000</li><li>Setara &plusmn; Rp 33 per menit audio</li></ul><a href="https://rapat.co">Beli ENTERPRISE</a></div>
+   <div class="plan"><h3>LITE</h3><div class="rp">Rp 29.000</div><div class="n">3 tiket</div><ul><li>Audio maks. 45 menit per file</li><li>Ekstrak AI (membuat dokumen) <b>2x</b> per file</li><li>Tanya AI 2x per file</li><li>Arsip sekali pakai</li><li>Aktif 14 hari</li><li>Bonus saldo Rp 2.500</li></ul><a href="https://rapat.co">Beli LITE</a></div>
+   <div class="plan"><h3>STARTER</h3><div class="rp">Rp 89.000</div><div class="n">10 tiket</div><ul><li>Audio maks. 60 menit per file</li><li>Ekstrak AI (membuat dokumen) <b>4x</b> per file</li><li>Tanya AI 4x per file</li><li>Arsip sekali pakai</li><li>Aktif 30 hari</li><li>Bonus saldo Rp 5.000</li></ul><a href="https://rapat.co">Beli STARTER</a></div>
+   <div class="plan"><h3>EKSEKUTIF <span class="best">Terlaris</span></h3><div class="rp">Rp 299.000</div><div class="n">30 tiket</div><ul><li>Audio maks. 90 menit per file</li><li>Upload dokumen maks. 90.000 karakter</li><li>Ekstrak AI (membuat dokumen) <b>8x</b> per file</li><li>Tanya AI 8x per file</li><li>Arsip riwayat Cloud</li><li>Aktif 45 hari</li><li>Bonus saldo Rp 15.000</li></ul><a href="https://rapat.co">Beli EKSEKUTIF</a></div>
+   <div class="plan"><h3>VIP</h3><div class="rp">Rp 599.000</div><div class="n">65 tiket</div><ul><li>Audio maks. 150 menit per file</li><li>Upload dokumen maks. 150.000 karakter</li><li>Ekstrak AI (membuat dokumen) <b>12x</b> per file</li><li>Tanya AI 12x per file</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 60 hari</li><li>Bonus saldo Rp 30.000</li></ul><a href="https://rapat.co">Beli VIP</a></div>
+   <div class="plan"><h3>ENTERPRISE</h3><div class="rp">Rp 1.199.000</div><div class="n">150 tiket</div><ul><li>Audio maks. 240 menit per file</li><li>Upload dokumen maks. 240.000 karakter</li><li>Ekstrak AI (membuat dokumen) <b>20x</b> per file</li><li>Tanya AI 20x per file</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 90 hari</li><li>Bonus saldo Rp 75.000</li><li>Setara &plusmn; Rp 33 per menit audio</li></ul><a href="https://rapat.co">Beli ENTERPRISE</a></div>
   </div>
  </div>
 
  <div class="panel" id="p-aio" role="tabpanel" aria-labelledby="t-aio" hidden>
-  <p class="sub">Waktu AIO digunakan untuk audio maupun teks, tanpa menghitung jumlah file. Durasi audio bebas selama Waktu AIO mencukupi (maks. 10 jam per file). Jatah Buat Dokumen gratis berlaku per dokumen: setiap file baru mendapat jatah penuh.</p>
+  <p class="sub">Waktu AIO digunakan untuk audio maupun Upload dokumen, tanpa menghitung jumlah file. Durasi audio bebas selama Waktu AIO mencukupi (maks. 10 jam per file). Jatah Ekstrak AI (membuat dokumen) berlaku per file: setiap file baru mendapat jatah penuh.</p>
   <div class="plans c3">
-   <div class="plan"><h3>AIO 10 JAM</h3><div class="rp">Rp 189.000</div><div class="n">Waktu AIO 600 menit</div><ul><li>Buat Dokumen gratis <b>20x</b> per dokumen</li><li>Tanya AI gratis 20x per dokumen</li><li>Arsip riwayat Cloud</li><li>Aktif 30 hari</li><li>Bonus saldo Rp 10.000</li></ul><a href="https://rapat.co">Beli AIO 10 JAM</a></div>
-   <div class="plan"><h3>AIO 30 JAM</h3><div class="rp">Rp 489.000</div><div class="n">Waktu AIO 1.800 menit</div><ul><li>Buat Dokumen gratis <b>30x</b> per dokumen</li><li>Tanya AI gratis 30x per dokumen</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 60 hari</li><li>Bonus saldo Rp 25.000</li></ul><a href="https://rapat.co">Beli AIO 30 JAM</a></div>
-   <div class="plan"><h3>AIO 100 JAM <span class="best">Terlaris</span></h3><div class="rp">Rp 1.299.000</div><div class="n">Waktu AIO 6.000 menit</div><ul><li>Buat Dokumen gratis <b>40x</b> per dokumen</li><li>Tanya AI gratis 40x per dokumen</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 90 hari</li><li>Bonus saldo Rp 75.000</li></ul><a href="https://rapat.co">Beli AIO 100 JAM</a></div>
+   <div class="plan"><h3>AIO 10 JAM</h3><div class="rp">Rp 189.000</div><div class="n">Waktu AIO 600 menit</div><ul><li>Ekstrak AI (membuat dokumen) <b>20x</b> per file</li><li>Tanya AI 20x per file</li><li>Arsip riwayat Cloud</li><li>Aktif 30 hari</li><li>Bonus saldo Rp 10.000</li></ul><a href="https://rapat.co">Beli AIO 10 JAM</a></div>
+   <div class="plan"><h3>AIO 30 JAM</h3><div class="rp">Rp 489.000</div><div class="n">Waktu AIO 1.800 menit</div><ul><li>Ekstrak AI (membuat dokumen) <b>30x</b> per file</li><li>Tanya AI 30x per file</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 60 hari</li><li>Bonus saldo Rp 25.000</li></ul><a href="https://rapat.co">Beli AIO 30 JAM</a></div>
+   <div class="plan"><h3>AIO 100 JAM <span class="best">Terlaris</span></h3><div class="rp">Rp 1.299.000</div><div class="n">Waktu AIO 6.000 menit</div><ul><li>Ekstrak AI (membuat dokumen) <b>40x</b> per file</li><li>Tanya AI 40x per file</li><li>Arsip riwayat Cloud</li><li>Server prioritas</li><li>Aktif 90 hari</li><li>Bonus saldo Rp 75.000</li></ul><a href="https://rapat.co">Beli AIO 100 JAM</a></div>
   </div>
  </div>
 
  <div class="panel" id="p-b2b" role="tabpanel" aria-labelledby="t-b2b" hidden>
   <p class="sub">Lisensi untuk instansi pemerintah dan perusahaan. Seluruh staf menggunakan satu Waktu Instansi bersama yang dipantau dari Panel Admin instansi.</p>
   <div class="plans c2">
-   <div class="plan"><h3>B2G/B2B Standard</h3><div class="rp">Rp 5.900.000</div><div class="n">Waktu Instansi 550 jam (33.000 menit)</div><ul><li>Maks. <b>15 akun</b> staf</li><li>Buat Dokumen <b>35x</b> per dokumen</li><li>Tanya AI 50x per dokumen</li><li>Co-branding nama instansi di aplikasi</li><li>AI Custom Template untuk format instansi</li><li>Arsip riwayat Cloud, atau mode Zero Data Retention</li><li>Invoice dan Sertifikat Lisensi untuk SPJ</li><li>Aktif 270 hari (akumulasi maks. 365 hari)</li></ul><a href="https://rapat.co">Pilih B2G/B2B Standard</a></div>
-   <div class="plan"><h3>B2G/B2B Ultimate</h3><div class="rp">Rp 9.900.000</div><div class="n">Waktu Instansi 1.100 jam (66.000 menit)</div><ul><li>Maks. <b>30 akun</b> staf</li><li>Buat Dokumen <b>35x</b> per dokumen</li><li>Tanya AI 50x per dokumen</li><li>Co-branding nama instansi di aplikasi</li><li>AI Custom Template untuk format instansi</li><li>Arsip riwayat Cloud, atau mode Zero Data Retention</li><li>Invoice dan Sertifikat Lisensi untuk SPJ</li><li>Aktif 270 hari (akumulasi maks. 365 hari)</li></ul><a href="https://rapat.co">Pilih B2G/B2B Ultimate</a></div>
+   <div class="plan"><h3>B2G/B2B Standard</h3><div class="rp">Rp 5.900.000</div><div class="n">Waktu Instansi 550 jam (33.000 menit)</div><ul><li>Maks. <b>15 akun</b> staf</li><li>Ekstrak AI (membuat dokumen) <b>35x</b> per file</li><li>Tanya AI 50x per file</li><li>Co-branding nama instansi di aplikasi</li><li>AI Custom Template untuk format instansi</li><li>Arsip riwayat Cloud, atau mode Zero Data Retention</li><li>Invoice dan Sertifikat Lisensi untuk SPJ</li><li>Aktif 270 hari (akumulasi maks. 365 hari)</li></ul><a href="https://rapat.co">Pilih B2G/B2B Standard</a></div>
+   <div class="plan"><h3>B2G/B2B Ultimate</h3><div class="rp">Rp 9.900.000</div><div class="n">Waktu Instansi 1.100 jam (66.000 menit)</div><ul><li>Maks. <b>30 akun</b> staf</li><li>Ekstrak AI (membuat dokumen) <b>35x</b> per file</li><li>Tanya AI 50x per file</li><li>Co-branding nama instansi di aplikasi</li><li>AI Custom Template untuk format instansi</li><li>Arsip riwayat Cloud, atau mode Zero Data Retention</li><li>Invoice dan Sertifikat Lisensi untuk SPJ</li><li>Aktif 270 hari (akumulasi maks. 365 hari)</li></ul><a href="https://rapat.co">Pilih B2G/B2B Ultimate</a></div>
   </div>
  </div>
 
  <div class="rules">
-  <div><h3>Saldo</h3><p>Digunakan setelah jatah gratis habis: Rp 1.000 per Buat Dokumen dan Rp 1.000 per pertanyaan Tanya AI, serta untuk Upload Gambar. Waktu AIO dan tiket tidak terpotong untuk Upload Gambar. File yang melebihi batas paket tidak diproses.</p></div>
+  <div><h3>Saldo</h3><p>Digunakan setelah jatah file habis: Rp 1.000 per Ekstrak AI (membuat dokumen) dan Rp 1.000 per pertanyaan Tanya AI, serta untuk Upload Gambar. Waktu AIO dan tiket tidak terpotong untuk Upload Gambar. File yang melebihi batas paket tidak diproses.</p></div>
   <div><h3>Top-Up dan Ekstensi Waktu</h3><p>Isi Saldo dengan pilihan Rp 10.000, 20.000, 30.000, 40.000, 50.000, atau 100.000 (ditambah biaya layanan Rp 3.000). Top-Up tidak menambah Waktu AIO atau tiket. Untuk memperpanjang masa aktif 30 hari, gunakan Ekstensi Waktu.</p></div>
-  <div><h3>Pembayaran</h3><p>Lewat QRIS, e-wallet, atau virtual account. Paket aktif otomatis setelah pembayaran berhasil.</p></div>
+  <div><h3>Pembayaran</h3><p>Lewat QRIS, e-wallet, atau virtual account. Paket aktif otomatis setelah pembayaran berhasil, dan sisa paket langsung berubah di layar.</p></div>
  </div>
 </div></section>
 
 <section class="end"><div class="w">
  <h2>Rapat berikutnya, biarkan notulennya ditulis untuk Anda.</h2>
- <a class="btn" href="https://rapat.co">Buka aplikasi</a>
+ <a class="btn" href="https://rapat.co">Mulai gratis</a>
 </div></section>
 </main>
 
